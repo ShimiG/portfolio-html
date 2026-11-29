@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../bundle.css"><style>html{background:transparent}body{margin:0}</style><meta charset="utf-8"><title>SettingsCard</title></head>
+<body class="mm">
+<section style="background:var(--surface-100);border:1px solid var(--border-200);border-radius:10px;padding:18px 20px;max-width:640px">
+ <h2 style="margin:0 0 4px;font-size:18px">Accounts</h2>
+ <p style="color:var(--text-muted);font-size:13px;margin:0 0 14px">Connect the services you use.</p>
+ <ul class="accounts-list">
+  <li class="accounts-row"><div class="accounts-head"><span class="accounts-icon" style="background: var(--service-youtube-fill); color: var(--text-primary)" aria-hidden="true">▶</span><div class="accounts-name"><strong>YouTube</strong><span>Search, your playlists and your liked videos.</span></div><span class="accounts-status is-ok">Connected</span><div class="accounts-buttons"><button type="button" class="settings-link is-danger">Disconnect</button></div></div></li>
+  <li class="accounts-row"><div class="accounts-head"><span class="accounts-icon" style="background: var(--service-soundcloud-fill); color: var(--text-primary)" aria-hidden="true">☁</span><div class="accounts-name"><strong>SoundCloud</strong><span>Search and playback work without an account. Connecting adds your likes and playlists.</span></div><span class="accounts-status is-off">Not connected</span><div class="accounts-buttons"><button type="button" class="fill-pill is-small pressable" style="--pill-fill: var(--service-soundcloud-fill); --pill-on-fill: var(--text-primary)">Connect SoundCloud</button></div></div></li>
+ </ul>
+ <div class="accounts-row cloud-panel"><div class="accounts-head"><span class="accounts-icon" style="background: var(--service-cloud-fill-aa)" aria-hidden="true">☁</span><div class="accounts-name"><strong>Your account</strong><span>Your account lives in your cloud service.</span></div><span class="accounts-status is-ok">In sync</span><div class="accounts-buttons"><button type="button" class="settings-button">Sync now</button></div></div></div>
+</section>
+</body>
+</html>

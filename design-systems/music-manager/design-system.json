@@ -1,0 +1,143 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T10:36:54Z"
+ },
+ "title": "Music Manager",
+ "namespace": "MusicManager",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Icons",
+  "Images"
+ ],
+ "assetGroups": {
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [
+    "shuffle.svg",
+    "previous.svg",
+    "play.svg",
+    "pause.svg",
+    "next.svg",
+    "repeat.svg",
+    "volume-up.svg",
+    "volume-off.svg",
+    "chevron-up.svg",
+    "add-to-playlist.svg",
+    "add-to-queue.svg",
+    "check.svg",
+    "volume.svg"
+   ],
+   "files": {
+    "shuffle.svg": {
+     "name": "shuffle.svg",
+     "blob": "0d76a20b6e4048cecf77a2841c0d7f82",
+     "size": 290,
+     "type": "image/svg+xml"
+    },
+    "repeat.svg": {
+     "name": "repeat.svg",
+     "blob": "41260c90597dea6fd7da1a3d08c0661d",
+     "size": 180,
+     "type": "image/svg+xml"
+    },
+    "volume.svg": {
+     "name": "volume.svg",
+     "blob": "fa94d636f92336e1eb78bcbd902e11d0",
+     "size": 139,
+     "type": "image/svg+xml"
+    },
+    "chevron-up.svg": {
+     "name": "chevron-up.svg",
+     "blob": "651e75ad89eb49d65c3886d4e838b36c",
+     "size": 164,
+     "type": "image/svg+xml"
+    },
+    "add-to-queue.svg": {
+     "name": "add-to-queue.svg",
+     "blob": "7b059291330c7f07e98e14d84393546d",
+     "size": 254,
+     "type": "image/svg+xml"
+    },
+    "check.svg": {
+     "name": "check.svg",
+     "blob": "0f987ab17d38d2d94c56348beffdbb48",
+     "size": 210,
+     "type": "image/svg+xml"
+    },
+    "previous.svg": {
+     "name": "previous.svg",
+     "blob": "12cd35aabc0c6f6478cdc7aa6341d404",
+     "size": 144,
+     "type": "image/svg+xml"
+    },
+    "play.svg": {
+     "name": "play.svg",
+     "blob": "081c2b0af71731f88353776583c4bd19",
+     "size": 130,
+     "type": "image/svg+xml"
+    },
+    "pause.svg": {
+     "name": "pause.svg",
+     "blob": "88d50d43371824a2d22e5509b9f1c84f",
+     "size": 148,
+     "type": "image/svg+xml"
+    },
+    "next.svg": {
+     "name": "next.svg",
+     "blob": "1a6bdd2a5aba5bdb7a71383c570c2cdd",
+     "size": 152,
+     "type": "image/svg+xml"
+    },
+    "volume-up.svg": {
+     "name": "volume-up.svg",
+     "blob": "57e66dde79ee27e223c8ac3c6d00f246",
+     "size": 304,
+     "type": "image/svg+xml"
+    },
+    "volume-off.svg": {
+     "name": "volume-off.svg",
+     "blob": "14b77e614dea440e2efdc58a01beee51",
+     "size": 468,
+     "type": "image/svg+xml"
+    },
+    "add-to-playlist.svg": {
+     "name": "add-to-playlist.svg",
+     "blob": "e5f5a5ec3215e351171edbbfc1ad6374",
+     "size": 208,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Images": {
+   "name": "Images",
+   "tile": "m",
+   "order": [
+    "placeholder-art.svg"
+   ],
+   "files": {
+    "placeholder-art.svg": {
+     "name": "placeholder-art.svg",
+     "blob": "982e13e1ee312b04857a644b3485a809",
+     "size": 229,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-11-29T09:41:32Z",
+  "via": "GitHub \u00b7 ShimiG/music-manager@9aeff9f",
+  "note": "Redone for the UI refresh: tokens = the app's CSS variables, three colours per service, the app's own CSS and markup, Tooltip and Menu, 7 new icons."
+ }
+}

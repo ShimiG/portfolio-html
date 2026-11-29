@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-25T12:00:00Z"
+  },
+  "title": "Job Search Agent",
+  "namespace": "JobSearchAgent",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-11-29T12:00:00Z",
+    "via": "GitHub · ShimiG/job-search-agent-wf@75ddccd",
+    "note": "Re-synced to the smoother review page: new radii and shadows, score ring, list sheet, floating action bar; 13 component guides and previews and the cover redrawn."
+  }
+}

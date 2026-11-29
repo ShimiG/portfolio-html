@@ -1,0 +1,5 @@
+{
+  "about": "Where each design system snapshot in this folder was downloaded from. To refresh one, download its project/ files and the uploaded assets named in its design-system.json into the matching folder, then run tools/build_design_pages.py.",
+  "music-manager": {"artifact": "https://claude.ai/artifact/8zXztLyjKx2WWfWQWC17r1", "version": "1795945304-ffe4"},
+  "job-agents": {"artifact": "https://claude.ai/artifact/QtyKrfoApXs21CD3t5P7WJ", "version": "1795944963-96c6"}
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Search Agent design system</title>
+<meta name="description" content="The design system of Job Search Agent: colour, type, spacing and every component, with live previews.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../system.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="ds-head">
+    <p class="crumbs"><a href="../../index.html#job-agents">&larr; All projects</a></p>
+    <p class="label">Design system · synced from ShimiG/job-search-agent-wf at 75ddccd</p>
+    <h1>Job Search Agent</h1>
+    <p class="lede">A quiet working tool for one person following an AI job search: a calm review page that reads like
+a queue you work down, where matches arrive, get picked, tailored and sent, and a plain A4 CV that a recruiter's parser can
+read. The system is taken from the code of <code>ShimiG/job-search-agent-wf</code>.</p>
+    <p class="links"><a href="https://github.com/ShimiG/job-search-agent-wf" target="_blank" rel="noopener">Repository</a><a href="../../index.html#job-agents">Project summary</a></p>
+  </header>
+  <figure class="cover"><div class="cover-frame" style="aspect-ratio:960/300"><iframe src="previews/Cover.html" title="Job Search Agent cover" width="960" height="300" scrolling="no" tabindex="-1"></iframe></div></figure>
+  <nav class="toc" aria-label="On this page"><a href="#brand-book">Brand book</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Space and shape</a><a href="#components">Components</a></nav>
+  <section id="brand-book" class="block"><h2>Brand book</h2><div class="prose"><p><strong>Source of truth: <code>src/design/tokens.ts</code>.</strong> It holds every colour (light and dark), the shadows and
+the two font stacks, under the same names as here. The review page (<code>src/review/page.ts</code>) builds its
+<code>:root</code> blocks from it, the CV renderer (<code>src/tailor/render.ts</code>) its colours and font, and the
+Submitter (<code>src/submit/form.ts</code>) its form outline. Change a colour there, not in a stylesheet, then
+re-sync this system. <code>test/design-tokens.test.ts</code> fails if a text pair drops below 4.5:1, if the
+page uses a <code>var(--x)</code> that is not a token, or if a colour is written straight into the page's CSS.
+Synced at <code>75ddccd</code> (the smoother redesign) on branch <code>claude/busy-albattani-q1w9ay</code>, not yet merged
+to <code>main</code>; the token file itself is on <code>main</code> since #21.</p>
+<h3>Principles</h3>
+<ul>
+<li><strong>The data is the decoration.</strong> Neutral grey surfaces, one blue for action, and colour only where it
+    carries meaning: a score tier, a warning, an error. No gradients, no illustrations, no icons.</li>
+<li><strong>Surfaces before lines.</strong> The list is one sheet with hairlines between jobs, not a stack of outlined
+    boxes. Tags and secondary buttons are filled, never outlined. Shadows say how far something sits
+    above the page: <code>shadow</code> for the sheet, <code>shadow-raised</code> for small lifted parts, <code>shadow-float</code> for what
+    floats over the page.</li>
+<li><strong>One bold element.</strong> The score ring is the thing the page is remembered by; everything around it
+    stays quiet.</li>
+<li><strong>System fonts.</strong> The page uses the platform UI face (<code>sans</code>) so it opens instantly from a local
+    server; the CV uses <code>cv</code>, a stack that every PDF renderer has, with Hebrew coverage in both.</li>
+<li><strong>Both themes, from the OS.</strong> Light and dark follow <code>prefers-color-scheme</code>; nothing is themed by hand.</li>
+<li><strong>Plain markup, no build.</strong> Components are CSS classes on ordinary elements (see
+    <code>components/bundle.css</code>), written by a small client script.</li>
+</ul>
+<h3>Content fundamentals</h3>
+<p>The voice is a direct, plain-spoken assistant that tells you what will happen and what you need to do.</p>
+<ul>
+<li>Sentence case everywhere: "Job search run", "Add a job", "Ready to send", "Below cutoff".</li>
+<li>Labels say what a choice does, after a colon: "Assist: fills the form, you click Submit",
+    "Prepare: fills and screenshots, never submits".</li>
+<li>Empty states say why the list is empty and what to try next: "Nothing on your shortlist. Run Scout,
+    or check Below cutoff."</li>
+<li>Errors name the cause: "Failed: …", "You have the maximum of 20: remove one to add another."</li>
+<li>The agents have names and keep them: Scout, Tailor, Submitter, Archiver.</li>
+<li>CV bullets (from <code>src/tailor/style.ts</code>) open with an active past-tense verb, use digits, have no
+    pronouns or praise words ("innovative", "seamlessly"), and stay within about two lines (190 characters).</li>
+</ul>
+<h3>Colour</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Tokens</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surfaces</td>
+<td><code>bg</code>, <code>card</code>, <code>sel</code></td>
+<td><code>bg</code> behind everything, <code>card</code> for anything you act on, <code>sel</code> for what is picked.</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>text</code>, <code>muted</code></td>
+<td><code>muted</code> for meta, hints, tag labels; never for something you must read to act.</td>
+</tr>
+<tr>
+<td>Edges</td>
+<td><code>line</code></td>
+<td>Hairline 1px: between rows, under the tabs, around inputs.</td>
+</tr>
+<tr>
+<td>Fills</td>
+<td><code>low-bg</code></td>
+<td>Tags, secondary buttons, tracks: the quiet fill that replaces outlines.</td>
+</tr>
+<tr>
+<td>Action</td>
+<td><code>accent</code>, <code>accent-text</code></td>
+<td>One primary button per area; the same blue marks the open tab, progress and keyboard focus.</td>
+</tr>
+<tr>
+<td>Score tiers</td>
+<td><code>good</code> ≥75 · <code>ok</code> 65–74 · <code>warn</code> 55–64 · <code>low</code> &lt;55</td>
+<td>The ring's filled arc; its <code>-bg</code> tint is the rest of the ring. The thresholds come from <code>scoreClass()</code> in the page.</td>
+</tr>
+<tr>
+<td>Problems</td>
+<td><code>danger</code>, <code>danger-bg</code></td>
+<td>Errors and destructive buttons only.</td>
+</tr>
+<tr>
+<td>CV</td>
+<td><code>cv-*</code></td>
+<td>Print palette: ink greys plus <code>cv-heading</code> navy; same in both themes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contrast.</strong> Every text colour passes 4.5:1 on its own tint and on <code>card</code>, <code>bg</code> and <code>sel</code>, in both
+themes, and the test suite keeps it that way. The light theme's status colours were darkened one step
+to get there (hue and saturation kept, tints unchanged; dark mode needed no change):</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Was</th>
+<th>Now</th>
+<th>On its tint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>good</code></td>
+<td><code>#1e8a4c</code> (3.9:1)</td>
+<td><code>#1b7b44</code></td>
+<td>4.7:1</td>
+</tr>
+<tr>
+<td><code>ok</code></td>
+<td><code>#0f7f86</code> (4.2:1)</td>
+<td><code>#0e767d</code></td>
+<td>4.7:1</td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td><code>#a86400</code> (4.2:1)</td>
+<td><code>#9c5d00</code></td>
+<td>4.7:1</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td><code>#7a808a</code> (3.5:1)</td>
+<td><code>#656a73</code></td>
+<td>4.8:1</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>#c23a32</code> (4.48:1)</td>
+<td><code>#bc3831</code></td>
+<td>4.7:1</td>
+</tr>
+</tbody>
+</table>
+<p>Score tiers differ in hue but only a little in lightness, so the score is always printed as a number
+too; never show a tier by colour alone.</p>
+<h3>Typography</h3>
+<p><code>sans</code> at 15px / 1.5 is the base. The scale is small and set by role (see the Typography tokens):
+<code>page-title</code> 24 at 650 with -0.015em tracking, <code>dialog-title</code> 19, <code>panel-title</code> 17, <code>job-title</code> 16,
+<code>score</code> 15 inside the ring, <code>body</code> 15, <code>meta</code> and <code>subhead</code> 14, <code>small</code> 13, <code>caption</code> 12. Headings are in
+sentence case at weight 650; nothing is set in all caps. Numbers that line up (scores, stats, tables) use
+<code>font-variant-numeric: tabular-nums</code>. A summary stays under 68 characters a line.</p>
+<p>The CV is set in points on A4 with 15 × 17mm margins: <code>cv-name</code> 20pt, <code>cv-headline</code> 11.5pt, <code>cv-body</code>
+10.3pt / 1.42, <code>cv-section</code> 10pt caps, <code>cv-meta</code> 9.3pt. Ligatures are turned off so that text extracted
+from the PDF matches what was written. To fit a page count the compact layout goes to 10pt / 1.33 and
+12.7 × 14mm margins, and no smaller.</p>
+<h3>Space, shape, layout</h3>
+<ul>
+<li>Spacing steps: 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 28 (<code>space-*</code>). 8 is the default gap; a job row and a
+    panel are padded 18 × 20; 16 is the side gutter.</li>
+<li>Radii grow with the size of the thing: <code>radius-small</code> 8 for small buttons, <code>radius-control</code> 10 for
+    buttons and inputs, <code>radius-tile</code> 12, <code>radius-float</code> 14 for the action bar, <code>radius-card</code> 16 for the list
+    sheet and panels, <code>radius-dialog</code> 18, <code>radius-pill</code> for tags and tracks.</li>
+<li>One column, <code>content-width</code> 940px. The header puts the title and run buttons on one line, the status
+    and Submitter mode under them. A job row is a three-column grid: checkbox 24px, score ring
+    <code>score-column</code> 44px, body. Under 640px it narrows to 20 / 40px, the header stacks, and the tabs scroll
+    sideways instead of wrapping.</li>
+<li>The bar for picked jobs floats 16px above the bottom of the screen and appears only once something is
+    picked.</li>
+</ul>
+<h3>Iconography</h3>
+<p>There are none. The only glyphs are text characters: "·" between meta items, "–" for a missing score,
+"…" while loading, "↗" on links that open a new tab; plus two drawn in CSS: the spinner (a <code>low-bg</code> ring
+with an <code>accent</code> top) and the disclosure chevron. Keep it that way: a word
+is clearer than an icon in a tool that is read more than it is scanned.</p>
+<h3>Motion</h3>
+<p>Motion only answers something you did. The action bar rises in (0.22s) when you pick a job, a dialog eases
+up 8px as it opens, the disclosure chevron turns and the switch knob slides (0.15s), and button fills fade
+on hover. The one motion of its own is the spinner (0.8s linear) while an agent works. All of it stops under
+<code>prefers-reduced-motion</code>.</p>
+<h3>Not synced</h3>
+<ul>
+<li><strong>No logo, icons or font files</strong> exist in the repository, so the system has none; the name is set in type.</li>
+<li><strong>Components</strong> are plain CSS classes, not a component library. So <code>components/bundle.css</code> is the page's
+    stylesheet as the page generates it (tokens filled in, <code>:root</code> blocks left to tokens.css), and each component's preview is a <strong>static rendition</strong> of its markup
+    styled by it. There is no <code>bundle.js</code>.</li>
+<li><strong>CV styles</strong> are kept as type styles and <code>cv-*</code> colours; their CSS (<code>BASE_CSS</code> in
+    <code>src/tailor/render.ts</code>) is not in <code>bundle.css</code>, because its element selectors (<code>h1</code>, <code>h2</code>, <code>ul</code>, <code>p</code>) would restyle every preview.
+    The CvPage preview scopes it instead.</li>
+<li><strong>Converted units:</strong> CV sizes in pt are written in px (1pt = 1.333px); each style's note gives the pt value.</li>
+<li><strong>Tokens the code doesn't share:</strong> spacing, radii, type sizes and the <code>size</code> widths are each used by one
+    stylesheet only, so they are documented here but not in <code>src/design/tokens.ts</code>.</li>
+<li><strong>Skipped values:</strong> <code>.tag</code> padding 2 × 9px, <code>.btn</code> 8 × 14px, <code>.btn.small</code> 5 × 11px and the 3px tab
+    underline fall between spacing steps and stay in <code>bundle.css</code> only.</li>
+<li><strong>Kept but unused:</strong> <code>radius-bar</code> (bar charts are pills now) and the <code>eyebrow</code> type style (no more all-caps
+    headings) no longer appear in the code. They stay until someone decides to remove them.</li>
+</ul></div></section>
+  <section id="colour" class="block"><h2>Colour</h2><p class="note">Each chip shows the light value on the left and the dark value on the right.</p><ul class="swatches"><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#f6f7f9,#f6f7f9),#ffffff"></span><span style="background:linear-gradient(#111317,#111317),#121212"></span></span><span class="swatch-text"><code class="tok">bg</code><span class="val">Light #f6f7f9 · Dark #111317</span><span class="use">Page background of the review page, behind every card and panel.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#ffffff,#ffffff),#ffffff"></span><span style="background:linear-gradient(#1a1d23,#1a1d23),#121212"></span></span><span class="swatch-text"><code class="tok">card</code><span class="val">Light #ffffff · Dark #1a1d23</span><span class="use">Surface of the list sheet, panels, dialogs, inputs and the floating action bar.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#16181d,#16181d),#ffffff"></span><span style="background:linear-gradient(#e8eaee,#e8eaee),#121212"></span></span><span class="swatch-text"><code class="tok">text</code><span class="val">Light #16181d · Dark #e8eaee</span><span class="use">Primary text on bg, card and sel. Also the toast's background (the toast inverts: bg is its text).</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#5f6672,#5f6672),#ffffff"></span><span style="background:linear-gradient(#9aa1ad,#9aa1ad),#121212"></span></span><span class="swatch-text"><code class="tok">muted</code><span class="val">Light #5f6672 · Dark #9aa1ad</span><span class="use">Secondary text: job meta lines, hints, table headers, unselected tabs, tag labels, disclosure summaries. 5.4:1 on bg and 5.0:1 on low-bg in light, 7.2:1 on bg in dark.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#e3e6eb,#e3e6eb),#ffffff"></span><span style="background:linear-gradient(#2b3038,#2b3038),#121212"></span></span><span class="swatch-text"><code class="tok">line</code><span class="val">Light #e3e6eb · Dark #2b3038</span><span class="use">Hairlines: between jobs in the list sheet, under the tabs, around inputs, between table rows; the off state of the switch and the hover fill of secondary buttons. Decorative: never the only boundary of a control a person must find.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#2f6fec,#2f6fec),#ffffff"></span><span style="background:linear-gradient(#5b8ff5,#5b8ff5),#121212"></span></span><span class="swatch-text"><code class="tok">accent</code><span class="val">Light #2f6fec · Dark #5b8ff5</span><span class="use">The one action colour: primary button, the open tab's underline, the hot count chip, checkbox and slider accent, progress fill, spinner, keyboard focus ring, the outline of document tags. 4.56:1 on card in light.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#ffffff,#ffffff),#ffffff"></span><span style="background:linear-gradient(#0b0d10,#0b0d10),#121212"></span></span><span class="swatch-text"><code class="tok">accent-text</code><span class="val">Light #ffffff · Dark #0b0d10</span><span class="use">Text on an accent fill (primary button, the hot count chip). White in light, near-black in dark.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#eaf1ff,#eaf1ff),#ffffff"></span><span style="background:linear-gradient(#1d2a44,#1d2a44),#121212"></span></span><span class="swatch-text"><code class="tok">sel</code><span class="val">Light #eaf1ff · Dark #1d2a44</span><span class="use">A picked job's row in the list sheet. Score numbers and tags stay at 4.5:1 or more on it.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#1b7b44,#1b7b44),#ffffff"></span><span style="background:linear-gradient(#5cc98a,#5cc98a),#121212"></span></span><span class="swatch-text"><code class="tok">good</code><span class="val">Light #1b7b44 · Dark #5cc98a</span><span class="use">Score 75 and above, strong keyword match, positive stats and bars. Light: 4.7:1 on good-bg, 5.3:1 on card. Darkened from #1e8a4c (which failed 4.5:1); hue and saturation kept.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#e6f5ec,#e6f5ec),#ffffff"></span><span style="background:linear-gradient(#173324,#173324),#121212"></span></span><span class="swatch-text"><code class="tok">good-bg</code><span class="val">Light #e6f5ec · Dark #173324</span><span class="use">Tint behind good: the unfilled part of a good score ring, good tags and stat tiles.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#0e767d,#0e767d),#ffffff"></span><span style="background:linear-gradient(#4fc3c9,#4fc3c9),#121212"></span></span><span class="swatch-text"><code class="tok">ok</code><span class="val">Light #0e767d · Dark #4fc3c9</span><span class="use">Score 65–74: a fair match. Light: 4.7:1 on ok-bg, 5.4:1 on card. Darkened from #0f7f86 (which failed 4.5:1); hue and saturation kept.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#e2f4f5,#e2f4f5),#ffffff"></span><span style="background:linear-gradient(#133234,#133234),#121212"></span></span><span class="swatch-text"><code class="tok">ok-bg</code><span class="val">Light #e2f4f5 · Dark #133234</span><span class="use">Tint behind ok: the unfilled part of an ok score ring.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#9c5d00,#9c5d00),#ffffff"></span><span style="background:linear-gradient(#e8a948,#e8a948),#121212"></span></span><span class="swatch-text"><code class="tok">warn</code><span class="val">Light #9c5d00 · Dark #e8a948</span><span class="use">Score 55–64, fact-check flags, audit reasons, to-do notes. Light: 4.7:1 on warn-bg, 5.3:1 on card. Darkened from #a86400 (which failed 4.5:1); hue and saturation kept.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#fdf1dc,#fdf1dc),#ffffff"></span><span style="background:linear-gradient(#3a2c12,#3a2c12),#121212"></span></span><span class="swatch-text"><code class="tok">warn-bg</code><span class="val">Light #fdf1dc · Dark #3a2c12</span><span class="use">Tint behind warn: the unfilled part of a warn score ring, the flags box, warn tags and stat tiles.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#656a73,#656a73),#ffffff"></span><span style="background:linear-gradient(#9aa1ad,#9aa1ad),#121212"></span></span><span class="swatch-text"><code class="tok">low</code><span class="val">Light #656a73 · Dark #9aa1ad</span><span class="use">Score below 55: below the cutoff. Light: 4.8:1 on low-bg, 5.4:1 on card. Darkened from #7a808a (which failed 4.5:1); hue and saturation kept.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#eef0f3,#eef0f3),#ffffff"></span><span style="background:linear-gradient(#262a31,#262a31),#121212"></span></span><span class="swatch-text"><code class="tok">low-bg</code><span class="val">Light #eef0f3 · Dark #262a31</span><span class="use">Neutral fill: tags, secondary buttons, the segmented control's track, plain stat tiles, bar tracks, the unfilled part of a low score ring.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#bc3831,#bc3831),#ffffff"></span><span style="background:linear-gradient(#f07167,#f07167),#121212"></span></span><span class="swatch-text"><code class="tok">danger</code><span class="val">Light #bc3831 · Dark #f07167</span><span class="use">Errors and destructive actions: the danger button's text, bad tags, the add-a-job error. Light: 4.7:1 on danger-bg, 5.6:1 on card. Darkened from #c23a32 (which failed 4.5:1); hue and saturation kept.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#fbe7e5,#fbe7e5),#ffffff"></span><span style="background:linear-gradient(#3a1d1b,#3a1d1b),#121212"></span></span><span class="swatch-text"><code class="tok">danger-bg</code><span class="val">Light #fbe7e5 · Dark #3a1d1b</span><span class="use">Tint behind danger: error boxes, bad tags and stat tiles.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#ffffff,#ffffff),#ffffff"></span><span style="background:linear-gradient(#ffffff,#ffffff),#121212"></span></span><span class="swatch-text"><code class="tok">cv-paper</code><span class="val">Light #ffffff · Dark #ffffff</span><span class="use">Tailored CV PDF: the page. Print only, so the same in both themes.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#1d1d1f,#1d1d1f),#ffffff"></span><span style="background:linear-gradient(#1d1d1f,#1d1d1f),#121212"></span></span><span class="swatch-text"><code class="tok">cv-ink</code><span class="val">Light #1d1d1f · Dark #1d1d1f</span><span class="use">Tailored CV: body text and the name. 16.8:1 on cv-paper.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#3a3a3c,#3a3a3c),#ffffff"></span><span style="background:linear-gradient(#3a3a3c,#3a3a3c),#121212"></span></span><span class="swatch-text"><code class="tok">cv-headline</code><span class="val">Light #3a3a3c · Dark #3a3a3c</span><span class="use">Tailored CV: the headline under the name. 11.4:1 on cv-paper.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#48484a,#48484a),#ffffff"></span><span style="background:linear-gradient(#48484a,#48484a),#121212"></span></span><span class="swatch-text"><code class="tok">cv-meta</code><span class="val">Light #48484a · Dark #48484a</span><span class="use">Tailored CV: contact line, entry dates and places, muted text. 9.1:1 on cv-paper.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#8e8e93,#8e8e93),#ffffff"></span><span style="background:linear-gradient(#8e8e93,#8e8e93),#121212"></span></span><span class="swatch-text"><code class="tok">cv-separator</code><span class="val">Light #8e8e93 · Dark #8e8e93</span><span class="use">Tailored CV: the middle dot between contact items. Decorative only (3.3:1).</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#1f4e79,#1f4e79),#ffffff"></span><span style="background:linear-gradient(#1f4e79,#1f4e79),#121212"></span></span><span class="swatch-text"><code class="tok">cv-heading</code><span class="val">Light #1f4e79 · Dark #1f4e79</span><span class="use">Tailored CV: section headings (Experience, Skills…). The CV's only colour. 8.7:1 on cv-paper.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#c7d3e0,#c7d3e0),#ffffff"></span><span style="background:linear-gradient(#c7d3e0,#c7d3e0),#121212"></span></span><span class="swatch-text"><code class="tok">cv-rule</code><span class="val">Light #c7d3e0 · Dark #c7d3e0</span><span class="use">Tailored CV: the 1px rule under each section heading.</span></span></li><li class="swatch"><span class="chip" aria-hidden="true"><span style="background:linear-gradient(#d93025,#d93025),#ffffff"></span><span style="background:linear-gradient(#d93025,#d93025),#121212"></span></span><span class="swatch-text"><code class="tok">form-flag</code><span class="val">Light #d93025 · Dark #d93025</span><span class="use">Submitter: the 3px outline drawn on fields of a third-party application form that still need an answer (screenshots in Prepare mode).</span></span></li></ul></section>
+  <section id="type" class="block"><h2>Type</h2><h3>Review page</h3><p class="note mono">-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif</p><ul class="type-list"><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:28px;font-weight:700;line-height:1.5;letter-spacing:-0.02em">42</p><p class="type-meta"><code class="tok">big-number</code> <span class="val">28px · 700 / 1.5</span></p><p class="use">The headline figure of a Stats panel.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:24px;font-weight:650;line-height:1.2;letter-spacing:-0.015em">Job search run</p><p class="type-meta"><code class="tok">page-title</code> <span class="val">24px · 650 / 1.2</span></p><p class="use">The page's one h1.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:22px;font-weight:700;line-height:1.2">18</p><p class="type-meta"><code class="tok">stat-value</code> <span class="val">22px · 700 / 1.2</span></p><p class="use">The number in a stat tile.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:19px;font-weight:650;line-height:1.5;letter-spacing:-0.01em">Add a job</p><p class="type-meta"><code class="tok">dialog-title</code> <span class="val">19px · 650 / 1.5</span></p><p class="use">A dialog's h2.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:17px;font-weight:650;line-height:1.5">Applications this week</p><p class="type-meta"><code class="tok">panel-title</code> <span class="val">17px · 650 / 1.5</span></p><p class="use">A panel's h2.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:15px;font-weight:700;line-height:1.5">82</p><p class="type-meta"><code class="tok">score</code> <span class="val">15px · 700 / 1.5</span></p><p class="use">The number inside the score ring; tabular figures, -0.01em. 14px on a phone.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:16px;font-weight:650;line-height:1.35">Senior Backend Engineer</p><p class="type-meta"><code class="tok">job-title</code> <span class="val">16px · 650 / 1.35</span></p><p class="use">The linked title of a job; a 1px underline on hover. The open tab and role names use the same 650 weight.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:15px;font-weight:400;line-height:1.5">Strong match on Node.js and Postgres; the role is hybrid in Tel Aviv.</p><p class="type-meta"><code class="tok">body</code> <span class="val">15px · 400 / 1.5</span></p><p class="use">Default text: job summaries, lists.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:14px;font-weight:400;line-height:1.5">Acme · Tel Aviv · 3 Nov</p><p class="type-meta"><code class="tok">meta</code> <span class="val">14px · 400 / 1.5</span></p><p class="use">Meta lines, notes, status line, buttons (at 600), tabs, field labels (at 600), tables.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:13px;font-weight:400;line-height:1.5">Leave empty to have the posting read from the link.</p><p class="type-meta"><code class="tok">small</code> <span class="val">13px · 400 / 1.5</span></p><p class="use">Hints, small buttons, segmented controls, table headers (at 600), the posting text.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:14px;font-weight:650;line-height:1.5">Why it fits</p><p class="type-meta"><code class="tok">subhead</code> <span class="val">14px · 650 / 1.5</span></p><p class="use">Headings inside panels and expanded jobs, in sentence case and text colour (.cols h3 at 13px; settings group headings at 15px).</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0.04em">MATCHES</p><p class="type-meta"><code class="tok">eyebrow</code> <span class="val">12px · 700 / 1.5</span></p><p class="use">Not used since 75ddccd: the review page dropped all-caps headings for subhead. Kept until you decide to remove it.</p></li><li><p class="type-sample" style="font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans Hebrew&quot;, sans-serif;font-size:12px;font-weight:400;line-height:1.5">Remote</p><p class="type-meta"><code class="tok">caption</code> <span class="val">12px · 400 / 1.5</span></p><p class="use">Tags, count chips, stat labels.</p></li></ul><h3>Tailored CV (print, A4)</h3><p class="note mono">&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif</p><ul class="type-list"><li><p class="type-sample" style="font-family:&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif;font-size:26.67px;font-weight:600;line-height:1.42;letter-spacing:-0.01em">Dana Levi</p><p class="type-meta"><code class="tok">cv-name</code> <span class="val">26.67px · 600 / 1.42</span></p><p class="use">20pt in the source. The candidate's name.</p></li><li><p class="type-sample" style="font-family:&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif;font-size:15.33px;font-weight:400;line-height:1.42">Backend engineer · distributed systems</p><p class="type-meta"><code class="tok">cv-headline</code> <span class="val">15.33px · 400 / 1.42</span></p><p class="use">11.5pt. The line under the name, in cv-headline.</p></li><li><p class="type-sample" style="font-family:&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif;font-size:13.73px;font-weight:400;line-height:1.42">Cut p95 checkout latency from 900ms to 240ms by moving pricing to a read model.</p><p class="type-meta"><code class="tok">cv-body</code> <span class="val">13.73px · 400 / 1.42</span></p><p class="use">10.3pt / 1.42. Bullets and paragraphs; ligatures off so a PDF parser reads every character. Compact fallback: 10pt / 1.33, never smaller.</p></li><li><p class="type-sample" style="font-family:&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif;font-size:13.33px;font-weight:600;line-height:1.42;letter-spacing:0.06em">EXPERIENCE</p><p class="type-meta"><code class="tok">cv-section</code> <span class="val">13.33px · 600 / 1.42</span></p><p class="use">10pt, uppercase, cv-heading colour, 1px cv-rule underneath.</p></li><li><p class="type-sample" style="font-family:&quot;Segoe UI&quot;, Arial, &quot;Noto Sans Hebrew&quot;, &quot;DejaVu Sans&quot;, sans-serif;font-size:12.4px;font-weight:400;line-height:1.42">Jan 2022 – Present</p><p class="type-meta"><code class="tok">cv-meta</code> <span class="val">12.4px · 400 / 1.42</span></p><p class="use">9.3pt. Contact line and entry dates, in cv-meta, never wrapping.</p></li></ul></section>
+  <section id="shape" class="block"><h2>Space and shape</h2><h3>Spacing</h3><div class="table-scroll"><table class="tokens"><tbody><tr><th scope="row"><code class="tok">space-4</code></th><td class="val">4px</td><td class="demo"><span class="demo-bar" style="width:4px"></span></td><td class="use">Heading-to-list gap, the smallest gap in a stack.</td></tr><tr><th scope="row"><code class="tok">space-6</code></th><td class="val">6px</td><td class="demo"><span class="demo-bar" style="width:6px"></span></td><td class="use">Gap between tags; tab spacing.</td></tr><tr><th scope="row"><code class="tok">space-8</code></th><td class="val">8px</td><td class="demo"><span class="demo-bar" style="width:8px"></span></td><td class="use">Default gap: button rows, toolbars, the stat grid.</td></tr><tr><th scope="row"><code class="tok">space-10</code></th><td class="val">10px</td><td class="demo"><span class="demo-bar" style="width:10px"></span></td><td class="use">Space above tags, summaries, disclosures and notes inside a job; inner padding of flag and error boxes.</td></tr><tr><th scope="row"><code class="tok">space-12</code></th><td class="val">12px</td><td class="demo"><span class="demo-bar" style="width:12px"></span></td><td class="use">Gap between button rows and the content above; disclosure content padding.</td></tr><tr><th scope="row"><code class="tok">space-14</code></th><td class="val">14px</td><td class="demo"><span class="demo-bar" style="width:14px"></span></td><td class="use">Space above a job's action row; below the toolbar.</td></tr><tr><th scope="row"><code class="tok">space-16</code></th><td class="val">16px</td><td class="demo"><span class="demo-bar" style="width:16px"></span></td><td class="use">Page side gutter; column gap in a job row; space below the tabs.</td></tr><tr><th scope="row"><code class="tok">space-18</code></th><td class="val">18px</td><td class="demo"><span class="demo-bar" style="width:18px"></span></td><td class="use">Vertical padding of a job row and a panel; space below the header.</td></tr><tr><th scope="row"><code class="tok">space-20</code></th><td class="val">20px</td><td class="demo"><span class="demo-bar" style="width:20px"></span></td><td class="use">Horizontal padding of a job row and a panel.</td></tr><tr><th scope="row"><code class="tok">space-22</code></th><td class="val">22px</td><td class="demo"><span class="demo-bar" style="width:22px"></span></td><td class="use">Dialog padding (22 × 24).</td></tr><tr><th scope="row"><code class="tok">space-28</code></th><td class="val">28px</td><td class="demo"><span class="demo-bar" style="width:28px"></span></td><td class="use">Top padding of the page.</td></tr></tbody></table></div><h3>Radius</h3><div class="table-scroll"><table class="tokens"><tbody><tr><th scope="row"><code class="tok">radius-small</code></th><td class="val">8px</td><td class="demo"><span class="demo-radius" style="border-radius:8px"></span></td><td class="use">Small buttons and the pressed segment inside a segmented control.</td></tr><tr><th scope="row"><code class="tok">radius-control</code></th><td class="val">10px</td><td class="demo"><span class="demo-radius" style="border-radius:10px"></span></td><td class="use">Buttons, inputs, selects, the segmented control's track, flag and error boxes.</td></tr><tr><th scope="row"><code class="tok">radius-tile</code></th><td class="val">12px</td><td class="demo"><span class="demo-radius" style="border-radius:12px"></span></td><td class="use">Stat tiles, the toast, the QR code's white frame.</td></tr><tr><th scope="row"><code class="tok">radius-float</code></th><td class="val">14px</td><td class="demo"><span class="demo-radius" style="border-radius:14px"></span></td><td class="use">The floating action bar.</td></tr><tr><th scope="row"><code class="tok">radius-card</code></th><td class="val">16px</td><td class="demo"><span class="demo-radius" style="border-radius:16px"></span></td><td class="use">The list sheet and panels: the largest surfaces on the page.</td></tr><tr><th scope="row"><code class="tok">radius-dialog</code></th><td class="val">18px</td><td class="demo"><span class="demo-radius" style="border-radius:18px"></span></td><td class="use">Dialogs.</td></tr><tr><th scope="row"><code class="tok">radius-pill</code></th><td class="val">99px</td><td class="demo"><span class="demo-radius" style="border-radius:99px"></span></td><td class="use">Tags, the hot count chip, progress bar, bar chart tracks and fills, switch track.</td></tr><tr><th scope="row"><code class="tok">radius-bar</code></th><td class="val">4px</td><td class="demo"><span class="demo-radius" style="border-radius:4px"></span></td><td class="use">Not used since 75ddccd: bar charts are pills now (radius-pill). Kept until you decide to remove it.</td></tr></tbody></table></div><h3>Shadow</h3><div class="table-scroll"><table class="tokens"><tbody><tr><th scope="row"><code class="tok">shadow</code></th><td class="val">light 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04) · dark none</td><td class="demo"><span class="demo-shadow" style="box-shadow:0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04)"></span></td><td class="use">The list sheet and panels: barely lifted. Dark mode drops it; the lighter card surface carries the edge.</td></tr><tr><th scope="row"><code class="tok">shadow-raised</code></th><td class="val">light 0 1px 2px rgba(16, 24, 40, .1), 0 1px 1px rgba(16, 24, 40, .04) · dark 0 1px 2px rgba(0, 0, 0, .5)</td><td class="demo"><span class="demo-shadow" style="box-shadow:0 1px 2px rgba(16, 24, 40, .1), 0 1px 1px rgba(16, 24, 40, .04)"></span></td><td class="use">Small raised parts: the pressed segment, the switch knob.</td></tr><tr><th scope="row"><code class="tok">shadow-float</code></th><td class="val">light 0 10px 30px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06) · dark 0 10px 32px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06)</td><td class="demo"><span class="demo-shadow" style="box-shadow:0 10px 30px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06)"></span></td><td class="use">What floats over the page: the action bar and the toast. In dark mode a faint light ring keeps the edge.</td></tr><tr><th scope="row"><code class="tok">shadow-dialog</code></th><td class="val">0 12px 40px rgba(0, 0, 0, .25)</td><td class="demo"><span class="demo-shadow" style="box-shadow:0 12px 40px rgba(0, 0, 0, .25)"></span></td><td class="use">Dialogs, over a 40% black backdrop.</td></tr></tbody></table></div><h3>Sizes</h3><div class="table-scroll"><table class="tokens"><tbody><tr><th scope="row"><code class="tok">content-width</code></th><td class="val">940px</td><td class="demo"></td><td class="use">Max width of the page and of the floating action bar.</td></tr><tr><th scope="row"><code class="tok">dialog-width</code></th><td class="val">600px</td><td class="demo"></td><td class="use">Dialog width, never wider than the viewport minus 32px.</td></tr><tr><th scope="row"><code class="tok">score-column</code></th><td class="val">44px</td><td class="demo"></td><td class="use">Width of the score ring and its column in a job row (40px under 640px).</td></tr></tbody></table></div></section>
+  
+  <section id="components" class="block"><h2>Components</h2><p class="note">Each preview is the app's own markup, styled by its own stylesheet.</p><nav class="chips" aria-label="Components"><a href="#c-actionbar">ActionBar</a><a href="#c-button">Button</a><a href="#c-segmented">Segmented</a><a href="#c-switch">Switch</a><a href="#c-tabs">Tabs</a><a href="#c-barchart">BarChart</a><a href="#c-jobcard">JobCard</a><a href="#c-scorebadge">ScoreBadge</a><a href="#c-stattile">StatTile</a><a href="#c-tag">Tag</a><a href="#c-progress">Progress</a><a href="#c-toast">Toast</a><a href="#c-dialog">Dialog</a><a href="#c-cvpage">CvPage</a></nav><article class="component" id="c-actionbar"><div class="component-text"><p class="label">Actions</p><h3>ActionBar</h3><div class="prose small"><p>The bar for the jobs you have picked: it floats over the bottom of the list and rises in when you pick one.</p>
+<p><code>.actions.show</code> is a <code>card</code> bar at <code>radius-float</code> with <code>shadow-float</code>, centred at <code>content-width</code> (at most the screen
+minus 24px), 16px above the bottom edge. It slides up 12px and fades in over 0.22s when it appears (none under reduced
+motion), and is hidden while nothing is picked. The <code>.inner</code> row holds the count in bold, a <code>.hint</code>, then the buttons,
+with the primary last. This preview shows it in place. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/ActionBar.html" title="ActionBar preview" loading="lazy" data-min="96" style="height:96px"></iframe></div></article><article class="component" id="c-button"><div class="component-text"><p class="label">Actions</p><h3>Button</h3><div class="prose small"><p>A button for every action on the review page: filled, never outlined, in four variants.</p>
+<ul>
+<li><strong>Default</strong> (<code>.btn</code>): <code>low-bg</code> fill, <code>text</code> label, 14px weight 600, <code>radius-control</code>; <code>line</code> fill on hover.</li>
+<li><strong>Primary</strong> (<code>.btn.primary</code>): <code>accent</code> fill with <code>accent-text</code>, slightly darker on hover. Only the action that moves
+    work forward gets it: "Run Scout", "Send to Tailor", "Approve and send".</li>
+<li><strong>Small</strong> (<code>.btn.small</code>): 13px at <code>radius-small</code>, used inside a job row ("Paste application link", "I applied myself").</li>
+<li><strong>Danger</strong> (<code>.btn.danger</code>): <code>danger</code> text with no fill until hover (<code>danger-bg</code>). In a job's action row it sits at the
+    far right, away from the other buttons, so it is hard to hit by mistake.</li>
+<li>Disabled is 45% opacity. Labels never wrap.</li>
+</ul>
+<p>The consumer provides the label, written as a verb in sentence case. Use <code>&lt;button type="button"&gt;</code>. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Button.html" title="Button preview" loading="lazy" data-min="80" style="height:80px"></iframe></div></article><article class="component" id="c-segmented"><div class="component-text"><p class="label">Inputs</p><h3>Segmented</h3><div class="prose small"><p>A segmented control that switches a list filter between a few options.</p>
+<p><code>.seg</code> is a <code>low-bg</code> track at <code>radius-control</code> with 3px of padding. Each <code>button</code> uses <code>aria-pressed</code>; the pressed one
+lifts out as a <code>card</code> segment at <code>radius-small</code> with <code>shadow-raised</code>. Use it in the toolbar, next to a "Select all
+shown" <code>label.all</code> checkbox. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Segmented.html" title="Segmented preview" loading="lazy" data-min="72" style="height:72px"></iframe></div></article><article class="component" id="c-switch"><div class="component-text"><p class="label">Inputs</p><h3>Switch</h3><div class="prose small"><p>An on/off toggle for a setting, drawn as a styled checkbox.</p>
+<p><code>.switch</code> wraps <code>&lt;input type="checkbox"&gt;</code> and its label. The 36 × 22px track is <code>line</code> when off and <code>accent</code> when on,
+with a <code>card</code> knob lifted by <code>shadow-raised</code> that slides in 0.15s. Write the label as what turns on ("Review before
+sending"). Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Switch.html" title="Switch preview" loading="lazy" data-min="64" style="height:64px"></iframe></div></article><article class="component" id="c-tabs"><div class="component-text"><p class="label">Navigation</p><h3>Tabs</h3><div class="prose small"><p>The page's main navigation between pipeline stages, with a count on each tab.</p>
+<p><code>.tabs</code> is a row of plain words over a <code>line</code> hairline. The open tab (<code>aria-selected=true</code>) is <code>text</code> at 650 with a
+3px <code>accent</code> underline, rounded on top. Counts (<code>.n</code>) are quiet <code>muted</code> numbers; <code>.n.hot</code> becomes an <code>accent</code> pill when
+the stage needs you (jobs on your shortlist, applications waiting for approval). On a phone the row scrolls sideways
+instead of wrapping. Use <code>role="tablist"</code> and <code>role="tab"</code>. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Tabs.html" title="Tabs preview" loading="lazy" data-min="72" style="height:72px"></iframe></div></article><article class="component" id="c-barchart"><div class="component-text"><p class="label">Data</p><h3>BarChart</h3><div class="prose small"><p>A horizontal bar list for counts by category, such as replies by kind.</p>
+<p><code>.bars</code> is a three-column grid (label, track, count). <code>.bar-track</code> is a 10px <code>low-bg</code> pill; <code>.bar-fill</code> is a rounded
+<code>accent</code> fill, or <code>good</code> / <code>warn</code> with those classes. Counts are tabular and right-aligned. Set each fill's width as a
+share of the largest count. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/BarChart.html" title="BarChart preview" loading="lazy" data-min="140" style="height:140px"></iframe></div></article><article class="component" id="c-jobcard"><div class="component-text"><p class="label">Data</p><h3>JobCard</h3><div class="prose small"><p>One job in the list: pick box, score ring, title, meta, tags, the model's summary and the job's actions.</p>
+<p>Jobs are rows in one sheet, not separate boxes: the list (<code>#list</code>) becomes a <code>card</code> surface at <code>radius-card</code> with
+<code>shadow</code> as soon as it holds a <code>.card</code>, and rows are split by a <code>line</code> hairline. A row is a three-column grid (24px
+checkbox, <code>score-column</code> ring, body) with 18 × 20px padding. A picked row (<code>.selected</code>) fills with <code>sel</code>. The body holds
+<code>.title</code> (a link to the posting), <code>.meta</code> (company · place · date · #id), <code>.tags</code>, <code>.summary</code> (at most 68 characters a
+line), a <code>details</code> disclosure with a turning chevron, and <code>.card-actions</code>: every button on one line, Remove at the far
+right; a link field or note opened there takes the full width. The consumer supplies the job's data. Under 640px the
+columns narrow to 20 / 40px. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/JobCard.html" title="JobCard preview" loading="lazy" data-min="380" style="height:380px"></iframe></div></article><article class="component" id="c-scorebadge"><div class="component-text"><p class="label">Data</p><h3>ScoreBadge</h3><div class="prose small"><p>The match score of a job from 0 to 100, drawn as a ring that fills to the score in its tier colour.</p>
+<p>The ring is the page's one bold element. A 44px circle (<code>score-column</code>) with a 3.5px ring: the filled arc is the tier
+colour, the rest of the ring its <code>-bg</code> tint, and the number sits inside in type style <code>score</code>. Tiers follow <code>scoreClass()</code>:
+<code>.s-good</code> ≥75, <code>.s-ok</code> 65–74, <code>.s-warn</code> 55–64, <code>.s-low</code> below 55. The script sets the fill with the custom property
+<code>--p</code> (the score), and the centre takes <code>--surface</code>, the colour behind the ring, which a job row sets (<code>card</code>, or <code>sel</code> when picked). Outside a row, set <code>--surface</code> yourself, or the ring does not draw. A job with no score
+shows "–" with an empty ring. Always print the number: the tiers are too close in lightness to tell apart by colour.
+Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/ScoreBadge.html" title="ScoreBadge preview" loading="lazy" data-min="84" style="height:84px"></iframe></div></article><article class="component" id="c-stattile"><div class="component-text"><p class="label">Data</p><h3>StatTile</h3><div class="prose small"><p>A panel of stat tiles: big numbers with a short label, tinted by meaning.</p>
+<p><code>.panel</code> is a <code>card</code> surface at <code>radius-card</code> with <code>shadow</code> and 18 × 20px padding, holding an <code>h2</code> (type style
+<code>panel-title</code>) and a <code>.stats</code> grid of six (or <code>.four</code>, <code>.three</code>). A <code>.stat</code> is a <code>low-bg</code> tile at <code>radius-tile</code> with the
+<code>stat-value</code> number and a <code>caption</code> label. <code>.good</code>, <code>.warn</code> and <code>.bad</code> tint the tile and colour both number and label.
+Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/StatTile.html" title="StatTile preview" loading="lazy" data-min="160" style="height:160px"></iframe></div></article><article class="component" id="c-tag"><div class="component-text"><p class="label">Data</p><h3>Tag</h3><div class="prose small"><p>A small pill that labels a job with a fact (source, work mode, cost) or a state.</p>
+<p><code>.tag</code> is a borderless <code>low-bg</code> pill in <code>muted</code> text, 12px, <code>radius-pill</code>. The variants swap the fill for a tint:
+<code>.good</code> (an apply page, a strong keyword match), <code>.warn</code> (a doubt to check), <code>.bad</code> (a blocker such as "closed"), and
+<code>.doc</code> (a generated CV or letter: <code>text</code> on <code>card</code> with a 1px <code>accent</code> ring). A tag can be a link (<code>a.tag</code>), which turns
+<code>text</code> on hover. Tags never wrap, except <code>.bad</code>, which can carry an error message. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Tag.html" title="Tag preview" loading="lazy" data-min="80" style="height:80px"></iframe></div></article><article class="component" id="c-progress"><div class="component-text"><p class="label">Feedback</p><h3>Progress</h3><div class="prose small"><p>Run progress and busy states: a thin progress bar in the status line, and a spinner with a label.</p>
+<p><code>.progress</code> is a 140 × 4px <code>low-bg</code> pill track with a rounded <code>accent</code> fill whose width eases as scores arrive.
+<code>.working</code> pairs a <code>.spin</code> ring (<code>low-bg</code> with an <code>accent</code> top, 0.8s, still under reduced motion) with an <code>accent</code>
+label. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Progress.html" title="Progress preview" loading="lazy" data-min="72" style="height:72px"></iframe></div></article><article class="component" id="c-toast"><div class="component-text"><p class="label">Feedback</p><h3>Toast</h3><div class="prose small"><p>A short message at the top of the page that confirms a result or reports a failure, then hides after 7 seconds.</p>
+<p><code>.toast</code> inverts the theme: <code>text</code> fill with <code>bg</code> text, <code>radius-tile</code>, <code>shadow-float</code>, 14px, <code>role="status"</code>. It names
+the result with the same verb as the button that caused it ("Dismissed 2.", "Recorded #412 as applied."); failures
+begin "Failed: ". On the page it is fixed at the top centre; this preview shows it in place. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Toast.html" title="Toast preview" loading="lazy" data-min="72" style="height:72px"></iframe></div></article><article class="component" id="c-dialog"><div class="component-text"><p class="label">Overlays</p><h3>Dialog</h3><div class="prose small"><p>A modal form for a short task, such as adding a job by link.</p>
+<p>A native <code>&lt;dialog&gt;</code> with no border: <code>card</code> fill, <code>radius-dialog</code>, 22 × 24px padding, <code>shadow-dialog</code> over a 40% black
+backdrop, <code>dialog-width</code> (at most the viewport minus 32px). It eases up 8px as it opens (none under reduced motion). The
+title uses <code>dialog-title</code>; labels are 14px at 600, with a <code>.hint</code> beside them set back to 400. Errors go in <code>.add-error</code>
+with <code>role="alert"</code>; buttons go in a <code>.row</code> at the end, the primary first. Static rendition from <code>src/review/page.ts</code> @ 75ddccd.</p></div></div><div class="component-preview"><iframe src="previews/Dialog.html" title="Dialog preview" loading="lazy" data-min="340" style="height:340px"></iframe></div></article><article class="component" id="c-cvpage"><div class="component-text"><p class="label">Documents</p><h3>CvPage</h3><div class="prose small"><p>The tailored CV as Tailor renders it to an A4 PDF: name, headline, contact line, then ruled sections.</p>
+<p>It uses only the <code>cv-*</code> colours, which do not change with the theme, and the <code>cv</code> font stack. The one colour is the navy <code>cv-heading</code> on
+uppercase section titles over a <code>cv-rule</code> line. Entries put a bold title and dates on one line, with bullets underneath.
+Ligatures are off so the PDF text parses cleanly. Bullets follow the rules in <code>src/tailor/style.ts</code>: an active verb,
+digits, no pronouns, about two lines at most. The consumer supplies the CV content; right-to-left (Hebrew) sets <code>dir="rtl"</code>.
+A scoped static rendition of <code>BASE_CSS</code> from <code>src/tailor/render.ts</code>.</p></div></div><div class="component-preview"><iframe src="previews/CvPage.html" title="CvPage preview" loading="lazy" data-min="330" style="height:330px"></iframe></div></article></section>
+  <footer><a href="../../index.html#job-agents">&larr; All projects</a><span>Generated from the project's design system (2026-11-29).</span></footer>
+</div>
+<script>
+// Scale the fixed-width cover to the column, so it fits from a phone to a wide screen.
+for (const frame of document.querySelectorAll('.cover-frame')) {
+  const iframe = frame.querySelector('iframe');
+  const fit = () => { iframe.style.transform = 'scale(' + frame.clientWidth / iframe.width + ')'; };
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(frame);
+  fit();
+}
+// Grow each preview to its content: the stored heights assume a wider card than this column.
+// Same-origin only; opened from disk the browser may block it, and the stored height stays.
+for (const iframe of document.querySelectorAll('.component-preview iframe')) {
+  const grow = () => {
+    try {
+      const doc = iframe.contentDocument;
+      const h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+      iframe.style.height = Math.max(+iframe.dataset.min, h) + 'px';
+      if (!iframe._watched && 'ResizeObserver' in window) {
+        iframe._watched = true;
+        new ResizeObserver(grow).observe(doc.body);
+      }
+    } catch (e) {}
+  };
+  iframe.addEventListener('load', grow);
+  if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') grow();
+}
+</script>
+</body>
+</html>

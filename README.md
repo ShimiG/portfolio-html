@@ -16,6 +16,10 @@ Projects covered:
 | --- | --- |
 | `index.html` | Site entry point. It redirects to `docs/`. |
 | `docs/index.html` | The portfolio page. It is a single self-contained HTML file with inline CSS and loads fonts from Google Fonts. |
+| `docs/projects/<project>/` | Design system subpages for the projects with a UI (Music Manager, Job Agents), linked from each project's card. Each page shows the brand book, colours, type, spacing and every component with a live preview. Generated, so don't edit by hand. |
+| `docs/projects/system.css` | Shared styles for the subpages, using the same colours and fonts as the main page. |
+| `design-systems/<project>/` | Snapshots of each project's design system (README, tokens, component previews, assets). `sources.json` records where each one was downloaded from. |
+| `tools/build_design_pages.py` | Builds `docs/projects/` from `design-systems/`. |
 | `html/Shimi Goldshlak Projects.html` | Standalone copy of the portfolio page. |
 | `md/Shimi Goldshlak Projects.md` | The same content as Markdown. |
 | `.portfolio-sources.json` | Written by the portfolio auto-update workflow. It records which README version of each project repository the page was last checked against. |
@@ -23,3 +27,16 @@ Projects covered:
 ## Viewing
 
 There is no build step. Open `docs/index.html` in a browser, or serve the repository root with any static file server. `index.html` will redirect to `docs/`.
+
+## Updating a design system page
+
+The subpages are committed as plain HTML, so the site still has no build step. To refresh one after its design system changes, replace the files in `design-systems/<project>/` with the new version, then rebuild and commit both:
+
+```bash
+pip install markdown
+```
+
+```bash
+python3 tools/build_design_pages.py
+```
+
