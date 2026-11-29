@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the design system subpages of the portfolio.
+"""Build the subpages of the portfolio: design systems and project reports.
 
 Reads each snapshot in design-systems/<slug>/ (the files of a Design System
 artifact: README.md, tokens.json, components/, assets/) and writes a static
@@ -12,6 +12,9 @@ page to docs/projects/<slug>/:
     previews/*.html each component preview as its own small document, loaded
                     in an iframe so the app's CSS cannot touch the portfolio
     assets/*        icons and images the previews and the page use
+
+It also turns each Markdown report in reports/<slug>/ (listed in REPORTS
+below) into docs/projects/<slug>/<page>.html.
 
 The output is plain HTML, so the site still has no build step: run this only
 after refreshing a snapshot, then commit both.
@@ -418,6 +421,84 @@ for (const iframe of document.querySelectorAll('.component-preview iframe')) {{
     print(f"built docs/projects/{slug}/ ({len(comps)} previews)")
 
 
+# ---------- Reports ----------
+
+# Markdown reports from a project's repository, shown as a page of their own.
+# slug -> where the snapshot came from, and the project's id on the main page.
+REPORTS = {
+    "is-it-real": {"anchor": "is-it-real", "file": "EVAL.md", "page": "evaluation.html",
+                   "title": "Is It Real?", "kind": "Evaluation report"},
+}
+
+
+def build_report(slug, conf):
+    src = ROOT / "reports" / slug / conf["file"]
+    sources = json.loads((ROOT / "reports" / "sources.json").read_text())[slug]
+    repo, commit = sources["repo"], sources.get("commit", "")
+    dst = OUT / slug
+    dst.mkdir(parents=True, exist_ok=True)
+
+    lede, rest = split_readme(src.read_text())
+    # Relative links point into the project's repository; send them to GitHub.
+    base = f"https://github.com/{repo}/blob/main/"
+
+    def absolute(m):
+        target = m.group(2)
+        if re.match(r"[a-z]+:|#", target):
+            return m.group(0)
+        return f"[{m.group(1)}]({base}{target})"
+
+    rest = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", absolute, rest)
+    lede = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", absolute, lede)
+    body = md_to_html(rest)
+    body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
+    lede_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', md_inline(lede))
+
+    # A table of contents from the report's own sections, with ids to jump to.
+    toc = []
+
+    def anchor(m):
+        text = re.sub(r"<[^>]+>", "", m.group(1))
+        sid = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+        toc.append(f'<a href="#{sid}">{text}</a>')
+        return f'<h2 id="{sid}">{m.group(1)}</h2>'
+
+    body = re.sub(r"<h3>(.*?)</h3>", anchor, body)  # README ## sit one level down; lift them to section titles
+    back = f'../../index.html#{conf["anchor"]}'
+    source_link = f"https://github.com/{repo}/blob/main/{conf['file']}"
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(conf["title"])} {esc(conf["kind"].lower())}</title>
+<meta name="description" content="{esc(conf["kind"])} of {esc(conf["title"])}: what it catches, what it misses, and how that was measured.">
+<link rel="stylesheet" href="{FONTS_URL}">
+<link rel="stylesheet" href="../system.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="ds-head">
+    <p class="crumbs"><a href="{back}">&larr; All projects</a></p>
+    <p class="label">{esc(conf["kind"])} · from {esc(repo)}{(" at " + esc(commit)) if commit else ""}</p>
+    <h1>{esc(conf["title"])}</h1>
+    <p class="lede">{lede_html}</p>
+    <p class="links"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">Repository</a><a href="{source_link}" target="_blank" rel="noopener">Report on GitHub</a><a href="{back}">Project summary</a></p>
+  </header>
+  <nav class="toc" aria-label="On this page">{"".join(toc)}</nav>
+  <div class="prose report">{body}</div>
+  <footer><a href="{back}">&larr; All projects</a><span>Copied from {esc(conf["file"])} in the project's repository.</span></footer>
+</div>
+</body>
+</html>
+"""
+    (dst / conf["page"]).write_text(page)
+    print(f"built docs/projects/{slug}/{conf['page']}")
+
+
 if __name__ == "__main__":
     for slug, conf in PROJECTS.items():
         build(slug, conf)
+    for slug, conf in REPORTS.items():
+        build_report(slug, conf)
