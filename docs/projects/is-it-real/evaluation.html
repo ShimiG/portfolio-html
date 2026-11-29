@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is It Real? evaluation report</title>
+<meta name="description" content="Evaluation report of Is It Real?: what it catches, what it misses, and how that was measured.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../system.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="ds-head">
+    <p class="crumbs"><a href="../../index.html#is-it-real">&larr; All projects</a></p>
+    <p class="label">Evaluation report · from ShimiG/is-it-real at e0582ca</p>
+    <h1>Is It Real?</h1>
+    <p class="lede">What "Is It Real?" catches, what it misses, and how that was measured. Version: engine <code>0.8.8-m6</code>, plugin 0.5.9, browser extension 0.1.10 (2026-11-29).</p>
+    <p class="links"><a href="https://github.com/ShimiG/is-it-real" target="_blank" rel="noopener">Repository</a><a href="https://github.com/ShimiG/is-it-real/blob/main/EVAL.md" target="_blank" rel="noopener">Report on GitHub</a><a href="../../index.html#is-it-real">Project summary</a></p>
+  </header>
+  <nav class="toc" aria-label="On this page"><a href="#how-to-read-the-results">How to read the results</a><a href="#scam-warning-signs-rules-no-model">Scam warning signs (rules, no model)</a><a href="#ai-written-text">AI-written text</a><a href="#ai-images-labels-and-signatures">AI images: labels and signatures</a><a href="#ai-images-the-picture-model-no-label-needed">AI images: the picture model (no label needed)</a><a href="#ai-video-experimental">AI video (experimental)</a><a href="#the-browser-extension">The browser extension</a><a href="#not-measured-yet">Not measured yet</a></nav>
+  <div class="prose report"><p>Every number here can be reproduced: <code>pnpm eval:fetch</code> downloads the public datasets (pinned commits), <code>pnpm eval</code> prints the report. Details: <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m1-results.md" target="_blank" rel="noopener">M1</a>, <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m2-results.md" target="_blank" rel="noopener">M2</a>, <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m3-progress.md" target="_blank" rel="noopener">M3 labels</a>, <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m3-results.md" target="_blank" rel="noopener">M3 picture model</a>, <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m5-results.md" target="_blank" rel="noopener">M5 video</a>, <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m6-results.md" target="_blank" rel="noopener">M6 browser extension</a>.</p>
+<h2 id="how-to-read-the-results">How to read the results</h2>
+<ul>
+<li>The tool never says "real" or "human". Four outcomes: <em>Made with AI</em>, <em>Likely made with AI</em>, <em>No clear signs</em>, <em>Not checked</em>.</li>
+<li><em>Likely made with AI</em> is only shown at a strict setting: at most about 1 in 100 human texts of the kinds we calibrated on is flagged.</li>
+<li>Scam risk is shown first, because for most people the scam is the harm, not the AI.</li>
+</ul>
+<h2 id="scam-warning-signs-rules-no-model">Scam warning signs (rules, no model)</h2>
+<table>
+<thead>
+<tr>
+<th>Test set</th>
+<th>Scams flagged</th>
+<th>Normal messages flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40 scam / 40 look-alike messages, frozen in git before the rules existed</td>
+<td>40 of 40</td>
+<td>1 of 40 (an awareness article)</td>
+</tr>
+<tr>
+<td>4,827 real everyday text messages (SMS Spam Collection)</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Limit: the scam messages were written for this project, by the same author as the rules. Real reported scam messages are the main missing piece.</p>
+<h2 id="ai-written-text">AI-written text</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023 ChatGPT and Claude essays, news, stories (held-out)</td>
+<td>68% caught; 1 of 1,219 human texts wrongly flagged</td>
+</tr>
+<tr>
+<td>Non-native English writers (266 texts, four groups)</td>
+<td><strong>0 flagged</strong> (commercial detectors flagged 61% of the TOEFL set in Liang et al. 2023)</td>
+</tr>
+<tr>
+<td>Text from a current model (2026), 100 texts</td>
+<td><strong>13 of 100 caught</strong></td>
+</tr>
+<tr>
+<td>AI text rewritten by a "humanizer" tool</td>
+<td>40 of 100 caught</td>
+</tr>
+<tr>
+<td>A kind of text it was not calibrated on</td>
+<td>False alarms rise to 2 to 4%</td>
+</tr>
+</tbody>
+</table>
+<p>Honest summary: useful against older or unedited AI text, weak against current models. It refuses texts under about 110 words and non-English text instead of guessing. The plugin uses the statistics-only version by default; the deeper check with a local language model is optional.</p>
+<h2 id="ai-images-labels-and-signatures">AI images: labels and signatures</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What the file carries</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT original</td>
+<td>Signed by OpenAI, trusted</td>
+<td>Made with AI</td>
+</tr>
+<tr>
+<td>Gemini originals (2)</td>
+<td>Signed by Google; AI claim in the image's signed history</td>
+<td>Made with AI</td>
+</tr>
+<tr>
+<td>Copilot original</td>
+<td>Signed by Microsoft; signature not fully up to the standard, image untouched</td>
+<td>Made with AI (with a note)</td>
+</tr>
+<tr>
+<td>Lovable original (made with OpenAI's image API)</td>
+<td>Signed by OpenAI; the API's certificate is not fully up to the standard, image untouched</td>
+<td>Made with AI (with a note)</td>
+</tr>
+<tr>
+<td>Meta AI original</td>
+<td>Unsigned "made by AI" label</td>
+<td>Made with AI</td>
+</tr>
+<tr>
+<td>Perchance original (free, open-source models)</td>
+<td>Nothing</td>
+<td><strong>No clear signs (miss)</strong></td>
+</tr>
+<tr>
+<td>Gemini images pasted into a chat</td>
+<td>Nothing left after re-encoding</td>
+<td><strong>No clear signs (miss)</strong></td>
+</tr>
+<tr>
+<td>26 official C2PA test images</td>
+<td>Good, broken and unsigned</td>
+<td>All classified as expected, except 3 that the current official library reports as broken (on the safe side)</td>
+</tr>
+</tbody>
+</table>
+<p>Two real-file bugs were found and fixed on the way (an AI claim hidden one step back in Google's history; Microsoft's non-standard signature treated as tampering).</p>
+<p>Honest summary: original files from the big generators are recognised reliably. Re-shared copies and free generators usually carry nothing; for those, the picture model below helps when the picture is a plain photo.</p>
+<h2 id="ai-images-the-picture-model-no-label-needed">AI images: the picture model (no label needed)</h2>
+<p>A pretrained detector (MIT licence) that only judges <strong>plain photos</strong>. A second model, the photo gate, first decides whether a picture is a plain photo; drawings, paintings, screenshots and pictures with added text are <strong>not checked</strong>, because on those the detector cannot tell human work from AI (on its own it wrongly flagged a third of human-made cartoons and digital art). Measured on 600 AI images made <strong>after</strong> the detector was trained and 1,065 held-out non-AI images of eight kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Not AI: wrongly flagged</th>
+<th>As published</th>
+<th>Social-media copy</th>
+<th>Copy of a copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 1,065 non-AI images</td>
+<td>6 (0.6%)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>of which stock, phone and stage photos (562)</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>of which cartoons, digital art, sketches (295)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>of which screenshots and memes (208)</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>AI: caught (and share not checked)</th>
+<th>As published</th>
+<th>Social-media copy</th>
+<th>Copy of a copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT selfies and portraits</td>
+<td>63.5% (8%)</td>
+<td>19%</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>OpenAI gpt-image-2.5</td>
+<td>24% (34%)</td>
+<td>24%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>Z-Image-Turbo (free open model)</td>
+<td>39.5% (24%)</td>
+<td>26.5%</td>
+<td>17%</td>
+</tr>
+</tbody>
+</table>
+<p>Honest summary: it catches a useful share of unlabelled AI photos as published, few after re-sharing, and it stays quiet on real pictures. AI-made drawings, paintings, posters and memes without a label are not judged at all, and are reported as <em>Not checked</em>: the model scores human digital paintings as high as AI pictures, so no cut-off separates them (measured again after a report from real use). On the owner's real downloads it flags 2 of 5 re-shared Gemini copies; the Perchance anime image is "not checked". Details: <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m3-results.md" target="_blank" rel="noopener">M3 picture model</a>.</p>
+<h2 id="ai-video-experimental">AI video (experimental)</h2>
+<p>Labels and signatures first, as for images. When a video carries none, six still frames go through the photo gate and the picture model, and the video is judged by their median against real videos. Measured on 426 AI and 185 real test videos, in three situations: the file itself, a re-shared copy (480 pixels high, recompressed), and a re-shared copy watched while it plays (what the browser extension sees on a video site).</p>
+<table>
+<thead>
+<tr>
+<th>Not AI: wrongly flagged</th>
+<th>The file itself</th>
+<th>Re-shared file</th>
+<th>Watched on a video site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>185 real videos (YouTube clips, studio recordings)</td>
+<td>2 (1.1%)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>AI: <em>Made with AI</em> or <em>Likely made with AI</em></th>
+<th>The file itself</th>
+<th>Re-shared file</th>
+<th>Watched on a video site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current generators: Veo 3.1, Veo 3, Sora 2, Kling, Seedance 1 Pro, Wan 2.1 (157)</td>
+<td>61%</td>
+<td>18%</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>Older generators (160)</td>
+<td>54%</td>
+<td>15%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>AI talking portraits (60)</td>
+<td>68%</td>
+<td>20%</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>Face swaps of real people (49)</td>
+<td><strong>0%</strong></td>
+<td><strong>0%</strong></td>
+<td><strong>0%</strong></td>
+</tr>
+<tr>
+<td>All 426 AI videos</td>
+<td>52%</td>
+<td>15%</td>
+<td>8%</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 52%, 19 points come from signatures (every Sora, Sora 2 and Runway file carries one) and the rest from the frame check, which on its own catches 40% of files and leaves one video in four "not checked" (animated, stylised or captioned).</p>
+<p>Honest summary: about half of AI video files are recognised, one in seven after re-sharing, one in twelve when watched on a video site, and real video is left alone. <strong>Face-swap deepfakes are not caught at all, and a re-shared or streamed Sora 2 clip is not caught.</strong> On video sites the site's own AI label is often the only thing that counts. A frame-to-frame motion check was tried and did not hold up. With 185 real videos the false-alarm rate for files could be as high as 4%. Details: <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m5-results.md" target="_blank" rel="noopener">M5 video</a>.</p>
+<h2 id="the-browser-extension">The browser extension</h2>
+<p>The extension runs the same core, so the numbers above apply to it, provided the browser hands the checks the same input. That was tested: Content Credentials read the same as in the plugin on every test file; pictures decode to the same pixels; the picture model and photo gate give the plugin's numbers (17 pictures, differences below 0.02 where the cut-off is 6.27); video frames too (84 frames, below 0.01). Two browser habits had to be undone to get there: browsers turn phone photos by their rotation note, and they colour video frames their own way.</p>
+<p>Also measured: the side panel passes an automated WCAG audit in every state; all checks work with every outside host blocked; a page with twelve pictures takes 15 to 20 seconds on a four-core computer; the quiet background mark would appear on 0.7% of long human-written texts. Not done yet: a try-out with older users, real graphics cards (the model runs on the processor), Firefox. Details: <a href="https://github.com/ShimiG/is-it-real/blob/main/docs/eval/m6-results.md" target="_blank" rel="noopener">M6 browser extension</a>.</p>
+<h2 id="not-measured-yet">Not measured yet</h2>
+<p>Platform labels in languages other than English (and Hebrew for Meta): labels are worded per language and each has to be added (<a href="https://github.com/ShimiG/is-it-real/blob/main/docs/platform-labels.md" target="_blank" rel="noopener">docs/platform-labels.md</a>). What the page itself says about an item (captions, uploader tags, file names; decision record 0014): added after reports from real use, and there is no test set for it yet. Video from phone cameras, screen recordings and video calls; real video sites' own re-encoding; lip-sync and face-swap checks; the scam rules on real web pages; the picture model on photos from current phones with heavy processing, and on Midjourney, Flux, Gemini and Grok output; text in languages other than English; current models from vendors other than the one used for the 2026 text set; real scam messages; the extension with real users.</p></div>
+  <footer><a href="../../index.html#is-it-real">&larr; All projects</a><span>Copied from EVAL.md in the project's repository.</span></footer>
+</div>
+</body>
+</html>

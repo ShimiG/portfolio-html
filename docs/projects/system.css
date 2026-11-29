@@ -141,6 +141,18 @@ h1 {
 .component-preview { min-width: 0; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
 .component-preview iframe { display: block; width: 100%; border: 0; }
 
+/* Reports: the prose runs full width so wide tables fit; text keeps a readable measure. */
+.prose.report { max-width: none; gap: var(--s3); }
+.prose.report > h2 {
+  font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.1;
+  letter-spacing: -0.02em; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line);
+}
+.prose.report > p, .prose.report > ul { max-width: 46em; }
+.prose.report table { font-size: 0.875rem; }
+.prose.report th, .prose.report td { padding-right: var(--s4); }
+.prose.report thead th { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); border-top: 2px solid var(--fg); }
+.prose.report td strong { color: var(--signal); }
+
 footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); justify-content: space-between; padding-top: var(--s4); border-top: 2px solid var(--fg); }
 
 @media (max-width: 52rem) {
