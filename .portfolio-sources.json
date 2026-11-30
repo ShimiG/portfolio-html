@@ -3,8 +3,10 @@
   "projects": {
     "ShimiG/is-it-real": "47e83eae20ec3b065ce0",
     "ShimiG/job-search-agent-wf": "d29b6afc07a6e0ad835f",
+    "ShimiG/linkedin-auto-post": "05804032a47da5ac0f03",
     "ShimiG/linkedin-post-pipeline": "fada36f1a81e8581ad27",
     "ShimiG/music-manager": "610dd79cd68001b8759c",
+    "ShimiG/music-manager-org": "0d6d38f7eb357bf1f7dd",
     "ShimiG/readme-autoupdate": "417c95f065bf87b22134"
   }
 }
