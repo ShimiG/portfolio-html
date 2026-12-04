@@ -2,7 +2,7 @@
 """Build the standalone copies of the portfolio page from docs/index.html.
 
     html/Shimi Goldshlak Projects.html  the page, with its site-relative
-                                        links made absolute (SUBPAGE_LINKS)
+                                        links pointed at the live site (SITE)
                                         so it works outside the site
     md/Shimi Goldshlak Projects.md      the same content as Markdown, made
                                         from the standalone HTML copy
@@ -15,9 +15,9 @@ With --check it writes nothing and exits with status 1 if either copy is out
 of date. It needs only the standard library.
 
 The page links to its subpages with relative paths such as projects/....
-Each one must have an entry in SUBPAGE_LINKS; the build stops on a relative
-link it does not know, so a new subpage cannot leave a broken link in the
-copies unnoticed.
+In the copies each becomes the same path on the live site (SITE + path).
+The build stops on a relative link whose file does not exist under docs/,
+so the copies cannot point at a page the site does not have.
 
 Markdown rules, the layout the Markdown copy has always had:
 - Each block (p, h1-h3, caption, nav, footer, list, table) is one paragraph,
@@ -40,30 +40,24 @@ PAGE = ROOT / "docs" / "index.html"
 HTML_COPY = ROOT / "html" / "Shimi Goldshlak Projects.html"
 MD_COPY = ROOT / "md" / "Shimi Goldshlak Projects.md"
 
-# Site-relative link on the page -> where the standalone copies point instead.
-# The evaluation report links to its source in the project's repository; the
-# design system pages to their snapshot folders, whose README GitHub renders.
-SUBPAGE_LINKS = {
-    "projects/is-it-real/evaluation.html":
-        "https://github.com/ShimiG/is-it-real/blob/main/EVAL.md",
-    "projects/music-manager/index.html":
-        "https://github.com/ShimiG/portfolio-html/tree/main/design-systems/music-manager",
-    "projects/job-agents/index.html":
-        "https://github.com/ShimiG/portfolio-html/tree/main/design-systems/job-agents",
-}
+# Where docs/ is served on the live site. GitHub Pages publishes the repository
+# root, so docs/index.html is at <SITE>docs/ (the root index.html redirects there).
+# The copies point each of the page's relative links at the live subpage.
+SITE = "https://shimig.github.io/portfolio-html/docs/"
 NEW_TAB = ' target="_blank" rel="noopener"'
 
 
 def build_html_copy(page):
-    """Return the page with each site-relative link replaced by its absolute address."""
+    """Return the page with each site-relative link replaced by its address on the live site."""
     def swap(match):
         href = match.group(1)
         if re.match(r"[a-z][a-z0-9+.-]*:|#", href, re.I):  # absolute, mailto: or an anchor
             return match.group(0)
-        if href not in SUBPAGE_LINKS:
-            sys.exit(f"build_copies: no absolute address for the link {href!r} in "
-                     f"{PAGE.relative_to(ROOT)}. Add it to SUBPAGE_LINKS.")
-        return f'<a href="{SUBPAGE_LINKS[href]}"{NEW_TAB}>'
+        path = href.split("#")[0]
+        if not (PAGE.parent / path).is_file():
+            sys.exit(f"build_copies: the link {href!r} in {PAGE.relative_to(ROOT)} "
+                     f"points at no file under docs/, so it would be broken on the site.")
+        return f'<a href="{SITE}{href}"{NEW_TAB}>'
 
     return re.sub(r'<a href="([^"]*)">', swap, page)
 
