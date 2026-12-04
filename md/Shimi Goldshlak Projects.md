@@ -43,7 +43,7 @@ Measured
 | Texts from a 2026 model caught | 13 of 100 |
 | Face-swap videos caught | 0 of 49 |
 
-From the project's evaluation report, engine 0.8.0-m6. The misses are published next to the catches, and every number can be reproduced with one command.
+From the project's evaluation report, engine 0.8.8-m6. The misses are published next to the catches, and every number can be reproduced: one command downloads the public datasets, another prints the report.
 
 pnpm monorepo · ONNX Runtime · C2PA · MCP server · sharp · ffmpeg · Chrome extension
 
@@ -53,7 +53,7 @@ Open source · MIT
 
 A desktop music player that puts YouTube, SoundCloud, Audius, Deezer and the music files on your computer in one library. A React interface runs in a Tauri window and talks to a local API that finds the audio, converts it and streams it to the player.
 
-[Repository](https://github.com/ShimiG/youtube-music)
+[Repository](https://github.com/ShimiG/music-manager) [Design system](https://github.com/ShimiG/portfolio-html/tree/main/design-systems/music-manager)
 
 1. React UI in Tauri
 2. Express API
@@ -66,10 +66,10 @@ Playlists and play history live in a local SQLite file.
 
 - **One shape for every service.** Each source sits behind the same interface and returns the same playlist and track records. Adding a service takes one provider file, one database row and one client entry.
 - **A strict matching engine.** Services that offer a catalog but no audio are matched to a YouTube upload first. Only official uploads count, the title and artist must match exactly, and the length must agree within 5 seconds.
-- **Real account handling.** Local accounts with JWT, Google OAuth, SoundCloud OAuth 2.1 with PKCE, and service credentials stored encrypted.
-- **Ships as one app.** The server is built as a Node single executable and bundled with ffmpeg and yt-dlp. Sync between computers through a Cloudflare Worker is in progress.
+- **Real account handling.** The one account lives in a Cloudflare Worker with a D1 database on the user's own Cloudflare account, and signing in gets a JWT for that computer's server. Google OAuth, SoundCloud OAuth 2.1 with PKCE, and service credentials stored encrypted.
+- **Ships as one app.** The server is built as a Node single executable and bundled with ffmpeg and yt-dlp. Each computer keeps a synced copy of playlists and history, so reads stay local and the app works offline.
 
-React · Vite · Tauri (Rust) · Node.js 22 · Express 5 · SQLite · yt-dlp · ffmpeg · Jest · Supertest
+React · Vite · Tauri (Rust) · Node.js 22 · Express 5 · SQLite · Cloudflare Workers · D1 · yt-dlp · ffmpeg · Jest · Supertest
 
 Public repository · TypeScript
 
@@ -77,7 +77,7 @@ Public repository · TypeScript
 
 A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies.
 
-[Repository](https://github.com/ShimiG/job-search-agent-wf)
+[Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://github.com/ShimiG/portfolio-html/tree/main/design-systems/job-agents)
 
 1. job boards and alert emails
 2. Scout
@@ -94,8 +94,17 @@ A job search pipeline built from four AI agents that share one SQLite database, 
 
 - **Tailored, then fact-checked.** Every highlight in the master CV has an id. The Tailor cites those ids, so each reworded claim is traced back to something the CV already says. It never adds a figure.
 - **Mail stays on the machine.** The Archiver reads email with a local model through Ollama. Scoring can run locally too, at no cost.
-- **Tested against look-alike forms.** The Submitter runs in headless Chrome against local pages modeled on Greenhouse and Lever, including CAPTCHA, sign-in and emailed security codes.
+- **Tested against look-alike forms.** The Submitter runs in headless Chrome against local pages modeled on Greenhouse and Lever, including CAPTCHA, sign-in and emailed security codes. It has completed real Greenhouse applications; other systems were tested only against the look-alikes.
 - **Runs with or without LangGraph.** The same agents run as LangGraph graphs when its server is up, so every run is visible in LangGraph Studio.
+
+Measured
+
+| Plain invented CV claims caught by the rule checks alone | 5 of 12 |
+| --- | --- |
+| Subtle invented CV claims caught by the rule checks alone | 0 of 12 |
+| Honest rewordings wrongly taken back | 0 of 24 |
+
+From the project's README: fixed, fictional eval cases run through the Tailor's rule checks, with no model. The samples are small, and the README gives no figure for the fact-checker that runs after the rules.
 
 TypeScript · Node.js 22 · LangGraph · Claude API · Ollama · SQLite · headless Chrome · node:test
 
@@ -126,11 +135,13 @@ Review happens in issue comments: /approve, /schedule, /rewrite, /image, /reject
 
 Python · GitHub Actions · Groq · Gemini · Cloudflare Workers AI · pytest
 
-Private repository · GitHub Actions
+Public repository · Python
 
 ## readme-autoupdate
 
-A weekly workflow that goes over every repository I own, has Claude Code compare each README with the code, and opens a pull request wherever the README no longer describes the project.
+A weekly workflow that goes over every repository I own, has Claude Code compare each README with the code, and opens a pull request wherever the README no longer describes the project. A second workflow keeps a public portfolio page in step with the same repositories and proposes its changes as a pull request too.
+
+[Repository](https://github.com/ShimiG/readme-autoupdate)
 
 1. Mondays
 2. repos pushed in the last 8 days
@@ -139,10 +150,18 @@ A weekly workflow that goes over every repository I own, has Claude Code compare
 5. pull request
 6. you merge
 
+1. Mondays, after the README check
+2. READMEs changed since last check
+3. Claude Code edits the page
+4. check script
+5. pull request
+6. you merge
+
 - **Narrow permissions.** Claude can read and search files and edit the one README file. It has no shell, no network tools and no MCP servers, and the step that runs it never holds the repository token.
 - **No repeated proposals.** A repository is skipped while its last proposal is still based on the current default branch. Unchanged projects cost nothing.
+- **The page edit is checked.** A script rejects it if it touches the design, adds scripts, images or links to other sites, drops a project, changes an entry whose README did not change, or links to a private repository. When no README changed, Claude is not started.
 
-GitHub Actions · Claude Code
+GitHub Actions · Claude Code · Python
 
 ## What the projects have in common
 
