@@ -18,7 +18,7 @@ Open source · Apache-2.0
 
 An on-device detector for AI-generated text, images and video, built to help people, especially older adults, spot AI-driven scams. It ships as a Claude plugin and as a standalone browser extension that share one detection core.
 
-[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://github.com/ShimiG/is-it-real/blob/main/EVAL.md)
+[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html)
 
 1. page, message, picture or video
 2. scam warning signs
@@ -53,7 +53,7 @@ Open source · MIT
 
 A desktop music player that puts YouTube, SoundCloud, Audius, Deezer and the music files on your computer in one library. A React interface runs in a Tauri window and talks to a local API that finds the audio, converts it and streams it to the player.
 
-[Repository](https://github.com/ShimiG/music-manager) [Design system](https://github.com/ShimiG/portfolio-html/tree/main/design-systems/music-manager)
+[Repository](https://github.com/ShimiG/music-manager) [Design system](https://shimig.github.io/portfolio-html/docs/projects/music-manager/index.html)
 
 1. React UI in Tauri
 2. Express API
@@ -77,7 +77,7 @@ Public repository · TypeScript
 
 A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies.
 
-[Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://github.com/ShimiG/portfolio-html/tree/main/design-systems/job-agents)
+[Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://shimig.github.io/portfolio-html/docs/projects/job-agents/index.html)
 
 1. job boards and alert emails
 2. Scout

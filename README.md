@@ -23,7 +23,7 @@ Projects covered:
 | `design-systems/<project>/` | Snapshots of each project's design system (README, tokens, component previews, assets). `sources.json` records where each one was downloaded from. |
 | `tools/build_design_pages.py` | Builds `docs/projects/` from `design-systems/` and `reports/`. |
 | `tools/build_copies.py` | Builds the standalone HTML and Markdown copies from `docs/index.html`. |
-| `html/Shimi Goldshlak Projects.html` | Standalone copy of the portfolio page, with links to the subpages pointing at GitHub so they work outside the site. Generated, so don't edit by hand. |
+| `html/Shimi Goldshlak Projects.html` | Standalone copy of the portfolio page, with links to the subpages pointing at the live site (`https://shimig.github.io/portfolio-html/docs/…`) so they work outside it. Generated, so don't edit by hand. |
 | `md/Shimi Goldshlak Projects.md` | The same content as Markdown. Generated, so don't edit by hand. |
 | `.portfolio-sources.json` | Written by the portfolio auto-update workflow. It records which README version of each project repository the page was last checked against. |
 
@@ -51,4 +51,4 @@ After any change to `docs/index.html`, rebuild the standalone copies and commit 
 python3 tools/build_copies.py
 ```
 
-`python3 tools/build_copies.py --check` writes nothing and exits with status 1 if a copy is out of date. If the page gains a link to a new subpage, the build stops until that link has an entry in `SUBPAGE_LINKS` in the script.
+`python3 tools/build_copies.py --check` writes nothing and exits with status 1 if a copy is out of date. The copies point the page's relative links at the same paths on the live site (`SITE` in the script), so a new subpage needs no extra step. The build stops if a relative link names a file that doesn't exist under `docs/`.
