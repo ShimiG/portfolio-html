@@ -200,7 +200,8 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
       <div class="what">
         <p class="label">Open source · Apache-2.0</p>
         <h2>Is It Real?</h2>
-        <p>An on-device detector for AI-generated text, images and video, built to help people, especially older adults, spot AI-driven scams. It ships as a Claude plugin and as a standalone browser extension that share one detection core.</p>
+        <p>An on-device tool that checks the page in front of you for scam warning signs and for AI-generated text, pictures and video. It is built for people who can be fooled by AI-driven scams, especially older adults, so it shows the scam risk first, in plain language and large text. It ships as a Claude Code plugin and as a standalone Chromium browser extension that share one detection core.</p>
+        <p>In active development: milestone M6 is built, and a try-out with three to five older users comes next. There is no downloadable release yet; both forms are installed from the repository.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/is-it-real" target="_blank" rel="noopener">Repository</a>
           <a href="projects/is-it-real/evaluation.html">Evaluation report</a>
@@ -212,16 +213,17 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
             <li><span class="stage">page, message, picture or video</span></li>
             <li><span class="stage">scam warning signs</span></li>
             <li><span class="stage">Content Credentials (C2PA)</span></li>
-            <li><span class="stage">metadata and statistics</span></li>
+            <li><span class="stage">metadata, site AI labels and statistics</span></li>
             <li><span class="stage">picture model, photos only</span></li>
             <li><span class="stage">one of four outcomes</span></li>
           </ol>
           <p class="pipe-note">Outcomes: Made with AI, Likely made with AI, No clear signs, Not checked. It never says "real" or "human".</p>
         </div>
         <ul class="points">
-          <li><strong>Algorithms decide.</strong> Provenance, metadata, statistics and signal processing produce the verdict. A language model is used only to explain it.</li>
-          <li><strong>Nothing leaves the computer.</strong> No accounts, no uploads, no tracking. Every check still works with all outside hosts blocked.</li>
-          <li><strong>It refuses to guess.</strong> A second model first decides whether a picture is a plain photo. Drawings, screenshots and memes are marked "not checked".</li>
+          <li><strong>Algorithms decide.</strong> Content Credentials, file metadata, site AI labels, writing statistics, fixed scam rules and two small image models produce the verdict. A language model is used only to explain it.</li>
+          <li><strong>Analysis stays on the device.</strong> No accounts, no telemetry, no cloud detection APIs and no remote code. It only fetches the page's own pictures and videos again, without cookies, plus a one-time, checksum-verified download of two model files.</li>
+          <li><strong>It refuses to guess.</strong> A second model first decides whether a picture is a plain photo, and only plain photos go to the picture model. Drawings, screenshots and pictures with added text are not judged by it.</li>
+          <li><strong>Built with Claude Code, under my direction.</strong> AI helped research the approaches; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in small, reviewable steps and explained the reasoning for each one, and I read every explanation and tested every change by hand. No keys or other secrets are ever shared with AI tools.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
@@ -234,8 +236,8 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
             <tr class="miss"><th scope="row">Face-swap videos caught</th><td>0 of 49</td></tr>
           </tbody>
         </table>
-        <p class="table-note">From the project's evaluation report, engine 0.8.8-m6. The misses are published next to the catches, and every number can be reproduced: one command downloads the public datasets, another prints the report.</p>
-        <p class="stack">pnpm monorepo · ONNX Runtime · C2PA · MCP server · sharp · ffmpeg · Chrome extension</p>
+        <p class="table-note">From the project's evaluation report, engine 0.8.9-m6. The scam test messages were written for the project, not taken from real reports, and the video check is still experimental. The misses are published next to the catches, and every number can be reproduced: one command downloads the public datasets, another prints the report.</p>
+        <p class="stack">TypeScript · Node.js 22 · pnpm monorepo · ONNX Runtime · C2PA · MCP SDK · sharp · ffmpeg · Chromium extension (MV3) · Vitest · Playwright</p>
       </div>
     </article>
 
@@ -414,7 +416,7 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
 
   <footer>
     <span>Shimi Goldshlak · <a href="https://github.com/ShimiG" target="_blank" rel="noopener">github.com/ShimiG</a></span>
-    <span>Written from the repositories' READMEs, November 2026</span>
+    <span>Written from the repositories' READMEs and project notes, December 2026</span>
   </footer>
 
 </div>

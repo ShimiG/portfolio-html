@@ -1,4 +1,4 @@
 {
   "about": "Where each report snapshot in this folder was copied from. To refresh one, copy the file again from its repository, then run tools/build_design_pages.py.",
-  "is-it-real": {"repo": "ShimiG/is-it-real", "path": "EVAL.md", "commit": "e0582ca"}
+  "is-it-real": {"repo": "ShimiG/is-it-real", "path": "EVAL.md", "commit": "d0136a1"}
 }
