@@ -1,0 +1,50 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T15:19:46Z"
+ },
+ "title": "Is It Real?",
+ "namespace": "IsItReal",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "m",
+   "order": [
+    "extension-icon.png",
+    "plugin-icon.png"
+   ],
+   "files": {
+    "extension-icon.png": {
+     "name": "extension-icon.png",
+     "blob": "af970848cf3f0d93b427b13dbae6c1dd",
+     "size": 9007,
+     "type": "image/png"
+    },
+    "plugin-icon.png": {
+     "name": "plugin-icon.png",
+     "blob": "c574a3647d708d842a34194abb9c4658",
+     "size": 8578,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Shimi",
+  "at": "2026-12-04T15:19:46Z",
+  "via": "GitHub · ShimiG/is-it-real@99108f6",
+  "note": "Created from the browser extension's side panel: tokens from style.css (light and dark), its real stylesheet and markup for 9 components, wording from strings.ts and the core, and the two icons."
+ }
+}

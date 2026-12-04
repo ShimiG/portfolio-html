@@ -1,0 +1,14 @@
+<!-- @dsCard group="Layout" height=900 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SidePanel</title></head>
+<body>
+<div class="iir-panel">
+<header><h1 id="app-name">Is It Real?</h1><p id="tagline">Checks this page for scam warning signs and AI-made content. Everything stays on your computer.</p><p id="disclaimer">Is It Real? works by algorithms: fixed rules and measurements. It is not 100% accurate. It can miss things and it can be wrong, so treat a result as a hint, not as proof.</p></header>
+<main><button id="check" type="button" class="primary">Check again</button><p id="status" role="status">Checked 12 of 12</p>
+<div id="results"><div class="result"><section class="card scam scam-high"><h2 class="section-title">Scam check</h2><p class="headline"><span class="badge" aria-hidden="true">⚠</span><span>Warning: this page looks like a scam.</span></p><h3 class="why">Why</h3><ul class="reasons"><li>It pressures you to act fast or threatens you.<span class="quote">Found on the page: “Your account will be closed within 24 hours”</span></li><li>It asks you to read out or send a security code.<span class="quote">Found on the page: “enter the 6-digit code we sent you”</span></li><li>It uses the name of a bank, company or government office, but the website does not belong to them.</li></ul><h3 class="advice-title">What should I do?</h3><ul class="advice"><li>Do not pay, and do not share codes or passwords.</li><li>Do not click links in the message.</li><li>Call a family member or someone you trust before doing anything.</li><li>If it claims to be your bank, call the number on the back of your card.</li></ul></section>
+<section class="ai"><h2 class="section-title">Made with AI?</h2><section class="card outcome-verified_ai"><h3 class="card-title"><span class="badge" aria-hidden="true">AI</span><span>Picture 2: Made with AI</span></h3><p class="card-body">This item carries a label or a digital signature saying it was made with an AI tool.</p><h4 class="why">Why</h4><ul class="reasons"><li>Its digital signature (Content Credentials) says an AI tool made it.</li><li>Signed by: OpenAI</li></ul></section><section class="card outcome-no_clear_signs"><h3 class="card-title"><span class="badge" aria-hidden="true">•</span><span>3 pictures: No clear signs</span></h3><p class="card-body">We did not find clear signs of AI. That does not prove a person made it.</p></section><p class="reminder">"No clear signs" only means we found nothing. It does not prove that something is real or safe.</p></section></div></div></main>
+<footer><div class="tools"><button id="read-aloud" type="button">Read the result aloud</button><button id="large-text" type="button" aria-pressed="false">Larger text</button><button id="quiet-checks" type="button" aria-pressed="true">Quiet checks while I browse</button></div><p id="version">Version 0.1.11 (engine 0.8.9-m6)</p></footer>
+</div>
+</body>
+</html>

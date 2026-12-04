@@ -39,6 +39,7 @@ OUT = ROOT / "docs" / "projects"
 PROJECTS = {
     "music-manager": {"anchor": "music-manager"},
     "job-agents": {"anchor": "job-agents"},
+    "is-it-real": {"anchor": "is-it-real"},
 }
 
 # Order components by the group their preview declares, most basic first.
@@ -316,8 +317,12 @@ def section_components(comps):
 def build(slug, conf):
     src = SRC / slug
     dst = OUT / slug
-    if dst.exists():
-        shutil.rmtree(dst)
+    # Clear only what this build writes: the folder can hold other pages (a report).
+    for generated in ("previews", "assets"):
+        if (dst / generated).exists():
+            shutil.rmtree(dst / generated)
+    for generated in ("index.html", "tokens.css", "bundle.css"):
+        (dst / generated).unlink(missing_ok=True)
     (dst / "previews").mkdir(parents=True)
 
     index = json.loads((src / "design-system.json").read_text())

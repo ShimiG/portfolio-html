@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Is It Real?</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: var(--page); color: var(--text); font-family: var(--font-sans); overflow: hidden; font-size: 18px; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; left: 480px; top: 0; }
+  .slab { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+  .edge-danger { fill: var(--danger); } .bg-danger { fill: var(--danger-bg); stroke: var(--danger); stroke-width: 2; }
+  .edge-warn { fill: var(--warn); } .bg-warn { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 2; }
+  .edge-ai { fill: var(--ai); } .bg-ai { fill: var(--ai-bg); stroke: var(--ai); stroke-width: 2; }
+  .dash { stroke-dasharray: 8 6; }
+  .edge-line { fill: var(--line); }
+  .bar { fill: var(--line); opacity: .35; }
+  .sym { font: 700 22px var(--font-sans); }
+  .s-danger { fill: var(--danger); } .s-warn { fill: var(--warn); } .s-ai { fill: var(--ai); } .s-quiet { fill: var(--text); }
+  .accent { fill: var(--accent); }
+  .words { position: absolute; left: 32px; bottom: 28px; max-width: 420px; }
+  .name { margin: 0; font-size: 88px; line-height: .95; font-weight: 700; letter-spacing: -0.02em; }
+  .tag { margin: 12px 0 0; font-size: 18px; line-height: 1.4; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<svg class="art" width="480" height="288" viewBox="0 0 480 288" aria-hidden="true">
+<!--
+  blocks      five result cards stacked down the panel, bled off the top and right: danger, warn, ai, ai dashed (likely), plain card;
+              the primary button as an accent bar at the bottom left
+  arrangement one column of cards, each with the panel's thick left edge (card-edge) in its result colour, like the side panel itself
+  pattern     the cards and their symbol badges (⚠ ⚠ AI AI? •), chosen because every result is a colour, a symbol and words at once
+  scales      card radius = radius-control (9px at 18px base), edge = card-edge (11px), gaps = space-1 (18px)
+-->
+<rect class="bg-danger" x="40" y="-20" width="460" height="64" rx="9"/><rect class="edge-danger" x="40" y="-20" width="11" height="64"/>
+<text class="sym s-danger" x="68" y="27">⚠</text><rect class="bar" x="104" y="16" width="230" height="10" rx="5"/>
+<rect class="bg-warn" x="40" y="58" width="460" height="46" rx="9"/><rect class="edge-warn" x="40" y="58" width="11" height="46"/>
+<text class="sym s-warn" x="68" y="89">⚠</text><rect class="bar" x="104" y="76" width="180" height="10" rx="5"/>
+<rect class="bg-ai" x="40" y="118" width="460" height="46" rx="9"/><rect class="edge-ai" x="40" y="118" width="11" height="46"/>
+<text class="sym s-ai" x="66" y="149">AI</text><rect class="bar" x="104" y="136" width="210" height="10" rx="5"/>
+<rect class="bg-ai dash" x="40" y="178" width="460" height="46" rx="9"/><rect class="edge-ai" x="40" y="178" width="11" height="46"/>
+<text class="sym s-ai" x="62" y="209">AI?</text><rect class="bar" x="104" y="196" width="160" height="10" rx="5"/>
+<rect class="slab" x="40" y="238" width="460" height="60" rx="9"/><rect class="edge-line" x="40" y="238" width="11" height="60"/>
+<text class="sym s-quiet" x="70" y="270">•</text><rect class="bar" x="104" y="256" width="190" height="10" rx="5"/>
+</svg>
+<div class="words">
+<h1 class="name">Is It<br>Real?</h1>
+<p class="tag">Checks a page for scam warning signs and AI-made content, on your own computer.</p>
+</div>
+</div>
+</body>
+</html>

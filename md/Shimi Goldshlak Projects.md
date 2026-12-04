@@ -18,7 +18,7 @@ Open source · Apache-2.0
 
 An on-device detector for AI-generated text, images and video, built to help people, especially older adults, spot AI-driven scams. It ships as a Claude plugin and as a standalone browser extension that share one detection core.
 
-[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html)
+[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html) [Design system](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/index.html)
 
 1. page, message, picture or video
 2. scam warning signs
