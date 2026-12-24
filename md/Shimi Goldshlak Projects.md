@@ -10,7 +10,7 @@ Israel [github.com/ShimiG](https://github.com/ShimiG)
 
 Projects
 
-Each strip shows how the project moves work from input to result. filled a person decides here
+Each line shows how the project moves work from input to result. yellow a person decides here
 
 Open source · Apache-2.0
 
