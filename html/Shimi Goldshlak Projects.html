@@ -270,6 +270,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <a href="#job-agents"><span class="index-name">Job Agents</span><span class="index-kind">Multi-agent pipeline</span></a>
       <a href="#linkedin-pipeline"><span class="index-name">LinkedIn post pipeline</span><span class="index-kind">Content automation</span></a>
       <a href="#readme-autoupdate"><span class="index-name">readme-autoupdate</span><span class="index-kind">Repo maintenance</span></a>
+      <a href="#portfolio-rag"><span class="index-name">Portfolio RAG chatbot</span><span class="index-kind">Retrieval search</span></a>
     </nav>
   </header>
 
@@ -367,7 +368,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Public repository · TypeScript</p>
         <h2>Job Agents</h2>
-        <p>A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies.</p>
+        <p>A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies. A demo mode runs the review page on fictional data, with each Claude answer written in advance.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/job-search-agent-wf" target="_blank" rel="noopener">Repository</a>
           <a href="https://shimig.github.io/portfolio-html/docs/projects/job-agents/index.html" target="_blank" rel="noopener">Design system</a>
@@ -477,9 +478,54 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
         <ul class="points">
           <li><strong>Narrow permissions.</strong> Claude can read and search files and edit the one README file. It has no shell, no network tools and no MCP servers, and the step that runs it never holds the repository token.</li>
           <li><strong>No repeated proposals.</strong> A repository is skipped while its last proposal is still based on the current default branch. Unchanged projects cost nothing.</li>
+          <li><strong>Only what changed is read.</strong> After a code change, Claude reads the diff since the last reviewed commit and the README. A diff over 60,000 characters is replaced by the list of changed files, and a change to only the README or dependency lock files does not start Claude.</li>
           <li><strong>The page edit is checked.</strong> A script rejects it if it touches the design, adds scripts, images or links to other sites, drops a project, changes an entry whose README did not change, or links to a private repository. When no README changed, Claude is not started.</li>
         </ul>
         <p class="stack">GitHub Actions · Claude Code · Python</p>
+      </div>
+    </article>
+
+    <!-- Portfolio RAG chatbot -->
+    <article class="project" id="portfolio-rag" data-repo="ShimiG/portfolio-rag">
+      <div class="what">
+        <p class="label">Open source · MIT</p>
+        <h2>Portfolio RAG chatbot</h2>
+        <p>A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers, and it is still under construction.</p>
+        <p class="links">
+          <a href="https://github.com/ShimiG/portfolio-rag" target="_blank" rel="noopener">Repository</a>
+        </p>
+      </div>
+      <div class="how">
+        <div class="pipe-box">
+          <ol class="pipe">
+            <li><span class="stage">docs fetched from public repos</span></li>
+            <li><span class="stage">cleaned, scanned for credentials</span></li>
+            <li><span class="stage">chunks of up to 400 tokens</span></li>
+            <li><span class="stage">embedded with bge-small-en-v1.5</span></li>
+            <li><span class="stage">static vectors.json</span></li>
+            <li><span class="stage">question embedded in the browser</span></li>
+            <li><span class="stage">top 3 passages with source link</span></li>
+          </ol>
+          <p class="pipe-note">The index has 395 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.</p>
+        </div>
+        <ul class="points">
+          <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and source code is never indexed. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
+          <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is pinned to a commit, and the index records how it was built so the browser can refuse a mismatch.</li>
+          <li><strong>Settings chosen with an eval.</strong> 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400, 20% overlap and a "not found" threshold of 0.68.</li>
+        </ul>
+        <table class="measured">
+          <caption class="label">Measured</caption>
+          <tbody>
+            <tr><th scope="row">Right passage in the top 5</th><td>85%</td></tr>
+            <tr><th scope="row">Right passage in the top 3</th><td>75%</td></tr>
+            <tr class="miss"><th scope="row">Right passage ranked first</th><td>55%</td></tr>
+            <tr class="miss"><th scope="row">Questions with no right passage in the top 5</th><td>6 of 40</td></tr>
+            <tr><th scope="row">Answerable questions wrongly answered "not found"</th><td>0 of 40</td></tr>
+            <tr><th scope="row">Unanswerable questions wrongly matched</th><td>0 of 6</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">From the project's README, run on 2026-12-24. The sample is small: one question is 2.5 points, and the threshold rests on 6 unanswerable questions. Two of the misses come from projects that have no FAQ document yet.</p>
+        <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test</p>
       </div>
     </article>
   </main>

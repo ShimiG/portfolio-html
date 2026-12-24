@@ -6,7 +6,7 @@ I build AI agents, automation pipelines and desktop apps. Each one does the repe
 
 Israel [github.com/ShimiG](https://github.com/ShimiG)
 
-[Is It Real?AI and scam detection](#is-it-real) [Music ManagerDesktop app](#music-manager) [Job AgentsMulti-agent pipeline](#job-agents) [LinkedIn post pipelineContent automation](#linkedin-pipeline) [readme-autoupdateRepo maintenance](#readme-autoupdate)
+[Is It Real?AI and scam detection](#is-it-real) [Music ManagerDesktop app](#music-manager) [Job AgentsMulti-agent pipeline](#job-agents) [LinkedIn post pipelineContent automation](#linkedin-pipeline) [readme-autoupdateRepo maintenance](#readme-autoupdate) [Portfolio RAG chatbotRetrieval search](#portfolio-rag)
 
 Projects
 
@@ -78,7 +78,7 @@ Public repository · TypeScript
 
 ## Job Agents
 
-A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies.
+A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies. A demo mode runs the review page on fictional data, with each Claude answer written in advance.
 
 [Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://shimig.github.io/portfolio-html/docs/projects/job-agents/index.html)
 
@@ -162,9 +162,46 @@ A weekly workflow that goes over every repository I own, has Claude Code compare
 
 - **Narrow permissions.** Claude can read and search files and edit the one README file. It has no shell, no network tools and no MCP servers, and the step that runs it never holds the repository token.
 - **No repeated proposals.** A repository is skipped while its last proposal is still based on the current default branch. Unchanged projects cost nothing.
+- **Only what changed is read.** After a code change, Claude reads the diff since the last reviewed commit and the README. A diff over 60,000 characters is replaced by the list of changed files, and a change to only the README or dependency lock files does not start Claude.
 - **The page edit is checked.** A script rejects it if it touches the design, adds scripts, images or links to other sites, drops a project, changes an entry whose README did not change, or links to a private repository. When no README changed, Claude is not started.
 
 GitHub Actions · Claude Code · Python
+
+Open source · MIT
+
+## Portfolio RAG chatbot
+
+A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers, and it is still under construction.
+
+[Repository](https://github.com/ShimiG/portfolio-rag)
+
+1. docs fetched from public repos
+2. cleaned, scanned for credentials
+3. chunks of up to 400 tokens
+4. embedded with bge-small-en-v1.5
+5. static vectors.json
+6. question embedded in the browser
+7. top 3 passages with source link
+
+The index has 395 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.
+
+- **Only documentation is indexed.** Each project's include list names the files, and source code is never indexed. Every fetched document is scanned for known credential formats, and the build stops if one is found.
+- **One model on both sides.** The same library, transformers.js, embeds documents at build time and questions in the browser. The model is pinned to a commit, and the index records how it was built so the browser can refuse a mismatch.
+- **Settings chosen with an eval.** 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400, 20% overlap and a "not found" threshold of 0.68.
+
+Measured
+
+| Right passage in the top 5 | 85% |
+| --- | --- |
+| Right passage in the top 3 | 75% |
+| Right passage ranked first | 55% |
+| Questions with no right passage in the top 5 | 6 of 40 |
+| Answerable questions wrongly answered "not found" | 0 of 40 |
+| Unanswerable questions wrongly matched | 0 of 6 |
+
+From the project's README, run on 2026-12-24. The sample is small: one question is 2.5 points, and the threshold rests on 6 unanswerable questions. Two of the misses come from projects that have no FAQ document yet.
+
+JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test
 
 ## What the projects have in common
 
