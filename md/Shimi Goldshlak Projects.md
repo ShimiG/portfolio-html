@@ -16,22 +16,25 @@ Open source · Apache-2.0
 
 ## Is It Real?
 
-An on-device detector for AI-generated text, images and video, built to help people, especially older adults, spot AI-driven scams. It ships as a Claude plugin and as a standalone browser extension that share one detection core.
+An on-device tool that checks the page in front of you for scam warning signs and for AI-generated text, pictures and video. It is built for people who can be fooled by AI-driven scams, especially older adults, so it shows the scam risk first, in plain language and large text. It ships as a Claude Code plugin and as a standalone Chromium browser extension that share one detection core.
+
+In active development: milestone M6 is built, and a try-out with three to five older users comes next. There is no downloadable release yet; both forms are installed from the repository.
 
 [Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html)
 
 1. page, message, picture or video
 2. scam warning signs
 3. Content Credentials (C2PA)
-4. metadata and statistics
+4. metadata, site AI labels and statistics
 5. picture model, photos only
 6. one of four outcomes
 
 Outcomes: Made with AI, Likely made with AI, No clear signs, Not checked. It never says "real" or "human".
 
-- **Algorithms decide.** Provenance, metadata, statistics and signal processing produce the verdict. A language model is used only to explain it.
-- **Nothing leaves the computer.** No accounts, no uploads, no tracking. Every check still works with all outside hosts blocked.
-- **It refuses to guess.** A second model first decides whether a picture is a plain photo. Drawings, screenshots and memes are marked "not checked".
+- **Algorithms decide.** Content Credentials, file metadata, site AI labels, writing statistics, fixed scam rules and two small image models produce the verdict. A language model is used only to explain it.
+- **Analysis stays on the device.** No accounts, no telemetry, no cloud detection APIs and no remote code. It only fetches the page's own pictures and videos again, without cookies, plus two optional downloads: two checksum-verified model files and, for the plugin, a few npm packages on first use.
+- **It refuses to guess.** A second model first decides whether a picture is a plain photo, and only plain photos go to the picture model. Drawings, screenshots and pictures with added text are not judged by it.
+- **Built with Claude Code, under my direction.** AI helped research the approaches, with the main report from Gemini Deep Research; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in small, reviewable steps and explained the reasoning for each one, and I read every explanation and tested every change by hand. No keys or other secrets are ever shared with AI tools.
 
 Measured
 
@@ -43,9 +46,9 @@ Measured
 | Texts from a 2026 model caught | 13 of 100 |
 | Face-swap videos caught | 0 of 49 |
 
-From the project's evaluation report, engine 0.8.8-m6. The misses are published next to the catches, and every number can be reproduced: one command downloads the public datasets, another prints the report.
+From the project's evaluation report, engine 0.8.9-m6. The scam test messages were written for the project, not taken from real reports, and the video check is still experimental. The misses are published next to the catches, and every number can be reproduced: one command downloads the public datasets, another prints the report.
 
-pnpm monorepo · ONNX Runtime · C2PA · MCP server · sharp · ffmpeg · Chrome extension
+TypeScript · Node.js 22 · pnpm monorepo · ONNX Runtime · C2PA · MCP SDK · sharp · ffmpeg · Chromium extension (MV3) · Vitest · Playwright
 
 Open source · MIT
 
@@ -177,4 +180,4 @@ Is It Real? publishes what it misses next to what it catches. Job Agents and Mus
 
 SQLite files, on-device models and free tiers. Most of these projects run on one computer or inside GitHub Actions, with no server to keep alive.
 
-Shimi Goldshlak · [github.com/ShimiG](https://github.com/ShimiG) Written from the repositories' READMEs, November 2026
+Shimi Goldshlak · [github.com/ShimiG](https://github.com/ShimiG) Written from the repositories' READMEs and project notes, December 2026
