@@ -3,9 +3,9 @@
 /* Overpass sets the middle dot tight against the next word, so that one character comes from a system font. */
 @font-face { font-family: "Middle dot"; src: local("Arial"), local("Helvetica"), local("Roboto"), local("Liberation Sans"); unicode-range: U+B7; }
 :root {
-  --bg: #FFFFFF; --panel: #EEEDF7; --fg: #17123F; --muted: #56517A; --line: #CFCCE3;
-  --accent: #1F54F0; --accent-fg: #FFFFFF; --signal: #C44700; --stage: #FFFFFF;
-  --board: #1D1657; --board-fg: #FFFFFF; --board-muted: #C6C1EA; --you: #FFD60A;
+  --bg: #FFFFFF; --panel: #F0EFF7; --fg: #26233F; --muted: #5E5A78; --line: #D9D7E6;
+  --accent: #3F62BF; --accent-fg: #FFFFFF; --signal: #AB5228; --stage: #FFFFFF;
+  --board: #2B2752; --board-fg: #F6F5FB; --board-muted: #C2BEDB; --you: #F6DC7C;
 
   --display: "Middle dot", "Overpass", "Highway Gothic", "Segoe UI", Helvetica, Arial, sans-serif;
   --body: var(--display);
@@ -16,14 +16,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D0A26; --panel: #1A1540; --fg: #F3F1FF; --muted: #B0AAD6; --line: #3A3470;
-    --accent: #7AA2FF; --accent-fg: #0D0A26; --signal: #FF9147; --stage: #0D0A26;
+    --bg: #171528; --panel: #211F38; --fg: #ECEAF5; --muted: #ABA7C4; --line: #3B3857;
+    --accent: #93ADEB; --accent-fg: #171528; --signal: #E8A578; --stage: #171528;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0D0A26; --panel: #1A1540; --fg: #F3F1FF; --muted: #B0AAD6; --line: #3A3470;
-  --accent: #7AA2FF; --accent-fg: #0D0A26; --signal: #FF9147; --stage: #0D0A26;
+  --bg: #171528; --panel: #211F38; --fg: #ECEAF5; --muted: #ABA7C4; --line: #3B3857;
+  --accent: #93ADEB; --accent-fg: #171528; --signal: #E8A578; --stage: #171528;
   color-scheme: dark;
 }
 
@@ -60,7 +60,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .ds-head a:focus-visible { outline-color: var(--you); }
 .crumbs { font-weight: 500; font-size: 0.9375rem; }
 h1 {
-  font-family: var(--display); font-weight: 900;
+  font-family: var(--display); font-weight: 800;
   font-size: clamp(2.75rem, 8.5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance;
 }
 .lede { font-size: 1.1875rem; line-height: 1.5; max-width: 38em; }
