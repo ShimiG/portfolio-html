@@ -46,9 +46,8 @@ PROJECTS = {
 GROUP_ORDER = ["Actions", "Inputs", "Forms", "Navigation", "Layout", "Media", "Player",
                "Data", "Status", "Feedback", "Overlays", "Documents"]
 
-FONTS_URL = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
-             "12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600"
-             "&display=swap")
+FONTS_URL = ("https://fonts.googleapis.com/css2?family=Overpass:wght@400..900"
+             "&family=Overpass+Mono:wght@400;500&display=swap")
 
 esc = html.escape
 
