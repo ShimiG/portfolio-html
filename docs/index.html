@@ -12,40 +12,41 @@
 @font-face { font-family: "Middle dot"; src: local("Arial"), local("Helvetica"), local("Roboto"), local("Liberation Sans"); unicode-range: U+B7; }
 :root {
   --bg: #FFFFFF;
-  --panel: #EEEDF7;
-  --fg: #17123F;
-  --muted: #56517A;
-  --line: #CFCCE3;
-  --board: #1D1657;        /* opening section, dark in both themes */
-  --board-fg: #FFFFFF;
-  --board-muted: #C6C1EA;
-  --you: #FFD60A;
-  --you-fg: #17123F;
+  --panel: #F0EFF7;
+  --frame: #F6F6F7;        /* very light grey behind each project description */
+  --fg: #26233F;
+  --muted: #5E5A78;
+  --line: #D9D7E6;
+  --board: #2B2752;        /* opening section, dark in both themes */
+  --board-fg: #F6F5FB;
+  --board-muted: #C2BEDB;
+  --you: #F6DC7C;
+  --you-fg: #26233F;
   --route-fg: #FFFFFF;
 
   /* One colour per line, on the page and (b) on the dark board. */
-  --l1: #D1156B; --l2: #1F54F0; --l3: #007D4B; --l4: #C44700; --l5: #7A34E4; --l6: #00768A;
-  --b1: #FF66AC; --b2: #7AA2FF; --b3: #35D592; --b4: #FF9147; --b5: #BD96FF; --b6: #4DD5EA;
+  --l1: #B03A6E; --l2: #3F62BF; --l3: #2F7A5A; --l4: #AB5228; --l5: #7452B8; --l6: #2F7482;
+  --b1: #E58DB0; --b2: #93ADEB; --b3: #74C7A2; --b4: #E8A578; --b5: #B7A0E3; --b6: #82C6D2;
 
   --sans: "Middle dot", "Overpass", "Highway Gothic", "Segoe UI", Helvetica, Arial, sans-serif;
 
   --t-small: 0.9375rem; --t-body: 1.0625rem; --t-lead: 1.375rem; --t-sub: 1.3125rem;
 
   --s1: 0.5rem; --s2: 0.75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.5rem; --s6: 4rem; --s7: 6.5rem;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D0A26; --panel: #1A1540; --fg: #F3F1FF; --muted: #B0AAD6; --line: #3A3470;
-    --route-fg: #0D0A26;
-    --l1: #FF66AC; --l2: #7AA2FF; --l3: #35D592; --l4: #FF9147; --l5: #BD96FF; --l6: #4DD5EA;
+    --bg: #171528; --panel: #211F38; --frame: #1F1E2B; --fg: #ECEAF5; --muted: #ABA7C4; --line: #3B3857;
+    --route-fg: #171528;
+    --l1: #E58DB0; --l2: #93ADEB; --l3: #74C7A2; --l4: #E8A578; --l5: #B7A0E3; --l6: #82C6D2;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0D0A26; --panel: #1A1540; --fg: #F3F1FF; --muted: #B0AAD6; --line: #3A3470;
-  --route-fg: #0D0A26;
-  --l1: #FF66AC; --l2: #7AA2FF; --l3: #35D592; --l4: #FF9147; --l5: #BD96FF; --l6: #4DD5EA;
+  --bg: #171528; --panel: #211F38; --frame: #1F1E2B; --fg: #ECEAF5; --muted: #ABA7C4; --line: #3B3857;
+  --route-fg: #171528;
+  --l1: #E58DB0; --l2: #93ADEB; --l3: #74C7A2; --l4: #E8A578; --l5: #B7A0E3; --l6: #82C6D2;
   color-scheme: dark;
 }
 
@@ -89,7 +90,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .intro .label { grid-column: 1 / -1; color: var(--board-muted); }
 h1 {
   grid-column: 1 / -1;
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(3.5rem, 12.8vw, 10.25rem);
   line-height: 0.9;
   letter-spacing: -0.045em;
@@ -111,37 +112,37 @@ h1 {
   text-decoration: none;
 }
 .index-name { font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.2; letter-spacing: -0.02em; }
-.index-kind { grid-column: 3; font-weight: 600; color: var(--board-muted); transition: color 0.2s; }
-/* The line, and the marker that rides it to the end when the row is pointed at. */
+.index-kind { grid-column: 3; font-weight: 600; color: var(--board-muted); transition: color 0.6s; }
+/* The line, and the marker that moves off along it when the row is pointed at. */
 .index a::before {
   content: ""; grid-column: 2; grid-row: 1; height: 10px; border-radius: 5px;
   background: var(--route-board);
   transform-origin: 0 50%;
-  animation: draw 0.9s var(--ease) backwards;
+  animation: draw 1.8s var(--ease) backwards;
 }
-.index a:nth-child(2)::before { animation-delay: 0.08s; }
-.index a:nth-child(3)::before { animation-delay: 0.16s; }
-.index a:nth-child(4)::before { animation-delay: 0.24s; }
-.index a:nth-child(n+5)::before { animation-delay: 0.32s; }
+.index a:nth-child(2)::before { animation-delay: 0.12s; }
+.index a:nth-child(3)::before { animation-delay: 0.24s; }
+.index a:nth-child(4)::before { animation-delay: 0.36s; }
+.index a:nth-child(n+5)::before { animation-delay: 0.48s; }
 .index a::after {
-  content: ""; grid-column: 2; grid-row: 1; position: relative; left: 0;
+  content: ""; grid-column: 2; grid-row: 1; position: relative;
   width: 26px; height: 26px; border-radius: 50%;
   background: var(--board); border: 6px solid var(--board-fg);
-  transition: left 0.6s var(--ease), background-color 0.2s 0.25s;
+  transition: transform 0.9s var(--ease), background-color 0.9s;
 }
-.index a:hover::after, .index a:focus-visible::after { left: calc(100% - 26px); background: var(--you); }
+.index a:hover::after, .index a:focus-visible::after { transform: translateX(2rem); background: var(--you); }
 .index a:hover .index-kind, .index a:focus-visible .index-kind { color: var(--board-fg); }
-@keyframes draw { from { transform: scaleX(0); } }
+@keyframes draw { from { transform: scaleX(0.88); opacity: 0; } }
 
 /* ---------- Projects ---------- */
 .projects { display: flex; flex-direction: column; gap: var(--s7); }
 .projects-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: center; justify-content: space-between; margin-bottom: calc(var(--s5) - var(--s7)); }
-.projects-head > .label { font-weight: 900; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.2; }
+.projects-head > .label { font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.2; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); color: var(--muted); }
 .legend > span { display: inline-flex; align-items: center; gap: var(--s1); }
 
-.project { display: flex; flex-direction: column; gap: var(--s5); scroll-margin-top: var(--s4); }
-.what { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--s3) var(--s6); align-items: start; }
+.project { --tint: color-mix(in srgb, var(--route) 14%, transparent); display: flex; flex-direction: column; gap: var(--s5); scroll-margin-top: var(--s4); }
+.what { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; column-gap: var(--s5); align-items: start; }
 .how { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
 
 /* Name board: the coloured plate runs behind the name and the licence line. */
@@ -149,19 +150,22 @@ h1 {
 .what > h2, .what > .label { position: relative; grid-row: 1; color: var(--route-fg); align-self: center; }
 .what > h2 { grid-column: 1; padding: 1.35rem 0 1.05rem 1.5rem; }
 .what > .label { grid-column: 2; padding-right: 0.75rem; }
-h2 { font-weight: 900; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-.what > p:not([class]) { grid-column: 1; max-width: 40em; text-wrap: pretty; }
-.what > h2 + p { font-size: var(--t-lead); line-height: 1.45; max-width: 34em; margin-top: var(--s2); }
+h2 { font-weight: 800; font-size: clamp(2.25rem, 5.4vw, 4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+/* Description: consecutive paragraphs share one light frame; the padding keeps lines readable. */
+.what > p:not([class]) { grid-column: 1; padding: 0 max(1.5rem, 100% - 42em) 1.4rem 1.5rem; background: var(--frame); border-radius: 0 0 10px 10px; text-wrap: pretty; }
+.what > h2 + p:not([class]) { font-size: var(--t-lead); line-height: 1.5; margin-top: var(--s3); padding-top: 1.5rem; padding-right: 1.5rem; border-radius: 10px 10px 0 0; }
+.what > h2 + p:not([class]):not(:has(+ p:not([class]))) { border-radius: 10px; }
+/* Keywords take the project's own colour, because yellow already means a person. */
+mark { color: inherit; font-weight: 600; background: var(--tint); border-radius: 4px; padding: 0.12em 0.25em 0; margin-inline: -0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .links { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s3); }
 .links a {
   padding: 0.7rem 1rem 0.55rem;
-  border: 2px solid var(--fg); border-radius: 8px;
+  border: 2px solid var(--line); border-radius: 8px;
   font-weight: 700; text-decoration: none; line-height: 1.3;
-  background: linear-gradient(var(--fg), var(--fg)) no-repeat 0 0 / 0 100%;
-  transition: background-size 0.3s var(--ease), color 0.2s;
+  transition: background-color 0.6s, border-color 0.6s;
 }
-.links a:hover, .links a:focus-visible { background-size: 100% 100%; color: var(--bg); }
+.links a:hover, .links a:focus-visible { background: var(--tint); border-color: var(--route); }
 .links a:focus-visible { outline-color: var(--route); }
 
 /* ---------- Route ---------- */
@@ -179,9 +183,9 @@ ol.pipe { display: flex; }
 .legend .stage-you { margin: 0; }
 .pipe-note { font-size: var(--t-small); color: var(--muted); }
 /* Pointing at a route runs a signal through its stops, in order. */
-@keyframes pass { 40% { transform: scale(1.4); background: var(--route); } }
-@keyframes pass-you { 40% { transform: scale(1.6); } }
-.pipe-box:hover .pipe li::after { animation: pass 0.55s ease-out calc(var(--n, 0) * 0.13s); }
+@keyframes pass { 45% { transform: scale(1.1); background: color-mix(in srgb, var(--route) 45%, var(--bg)); } }
+@keyframes pass-you { 45% { transform: scale(1.15); } }
+.pipe-box:hover .pipe li::after { animation: pass 1.3s ease-in-out calc(var(--n, 0) * 0.28s); }
 .pipe-box:hover .pipe li:has(.stage-you)::after { animation-name: pass-you; }
 .pipe li:nth-child(2) { --n: 1; } .pipe li:nth-child(3) { --n: 2; } .pipe li:nth-child(4) { --n: 3; }
 .pipe li:nth-child(5) { --n: 4; } .pipe li:nth-child(6) { --n: 5; } .pipe li:nth-child(7) { --n: 6; }
@@ -200,16 +204,14 @@ ol.pipe { display: flex; }
 .measured tr {
   display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem;
   padding: 1.35rem 1.25rem 1rem;
-  border: 3px solid var(--route); border-radius: 10px;
-  background: linear-gradient(var(--route), var(--route)) no-repeat 0 100% / 100% 0;
-  transition: background-size 0.35s var(--ease), color 0.2s;
+  border: 2px solid var(--route); border-radius: 10px;
+  transition: background-color 0.6s;
 }
 .measured th, .measured td { padding: 0; text-align: left; }
 .measured th { font-weight: 600; line-height: 1.35; }
-.measured td { font-weight: 900; font-size: clamp(2.25rem, 4.2vw, 3.25rem); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: var(--route); font-variant-numeric: tabular-nums; transition: color 0.2s; }
+.measured td { font-weight: 800; font-size: clamp(2.25rem, 4.2vw, 3.25rem); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: var(--route); font-variant-numeric: tabular-nums; }
 .measured .miss { border-style: dashed; }
-.measured tr:hover { background-size: 100% 100%; color: var(--route-fg); }
-.measured tr:hover td { color: var(--route-fg); }
+.measured tr:hover { background: var(--tint); }
 .table-note { font-size: var(--t-small); color: var(--muted); max-width: 52em; margin-top: calc(var(--s3) - var(--s5)); }
 .stack { font-weight: 600; font-size: var(--t-small); color: var(--muted); padding-top: var(--s3); border-top: 3px solid var(--route); }
 
@@ -238,8 +240,8 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
   .what { grid-template-columns: minmax(0, 1fr); }
   .what::before { grid-row: 1 / 3; }
   .what > h2 { padding: 1.25rem 1.25rem 0; }
-  .what > .label { grid-column: 1; grid-row: 2; padding: 0 1.25rem 0.85rem; margin-top: -0.5rem; }
-  .links { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .what > .label { grid-column: 1; grid-row: 2; padding: 0.25rem 1.25rem 0.85rem; }
+  .links { grid-column: 1; grid-row: auto; margin-top: var(--s3); }
   .points, .points:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
   .measured tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -288,7 +290,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Open source · Apache-2.0</p>
         <h2>Is It Real?</h2>
-        <p>An on-device tool that checks the page in front of you for scam warning signs and for AI-generated text, pictures and video. It is built for people who can be fooled by AI-driven scams, especially older adults, so it shows the scam risk first, in plain language and large text. It ships as a Claude Code plugin and as a standalone Chromium browser extension that share one detection core.</p>
+        <p>An <mark>on-device tool</mark> that checks the page in front of you for <mark>scam warning signs</mark> and for <mark>AI-generated text, pictures and video</mark>. It is built for people who can be fooled by AI-driven scams, especially older adults, so it shows the scam risk first, in plain language and large text. It ships as a Claude Code plugin and as a standalone Chromium browser extension that share one detection core.</p>
         <p>In active development: milestone M6 is built, and a try-out with three to five older users comes next. There is no downloadable release yet; both forms are installed from the repository.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/is-it-real" target="_blank" rel="noopener">Repository</a>
@@ -309,10 +311,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           <p class="pipe-note">Outcomes: Made with AI, Likely made with AI, No clear signs, Not checked. It never says "real" or "human".</p>
         </div>
         <ul class="points">
-          <li><strong>Algorithms decide.</strong> Content Credentials, file metadata, site AI labels, writing statistics, fixed scam rules and two small image models produce the verdict. A language model is used only to explain it.</li>
-          <li><strong>Analysis stays on the device.</strong> No accounts, no telemetry, no cloud detection APIs and no remote code. It only fetches the page's own pictures and videos again, without cookies, plus two optional downloads: two checksum-verified model files and, for the plugin, a few npm packages on first use.</li>
-          <li><strong>It refuses to guess.</strong> A second model first decides whether a picture is a plain photo, and only plain photos go to the picture model. Drawings, screenshots and pictures with added text are not judged by it.</li>
-          <li><strong>Built with Claude Code, under my direction.</strong> AI helped research the approaches, with the main report from Gemini Deep Research; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in small, reviewable steps and explained the reasoning for each one, and I read every explanation and tested every change by hand. No keys or other secrets are ever shared with AI tools.</li>
+          <li><strong>Algorithms decide.</strong> Content Credentials, file metadata, site AI labels, writing statistics, <mark>fixed scam rules</mark> and two small image models produce the verdict. A language model is used only to explain it.</li>
+          <li><strong>Analysis stays on the device.</strong> <mark>No accounts, no telemetry</mark>, no cloud detection APIs and no remote code. It only fetches the page's own pictures and videos again, without cookies, plus two optional downloads: two checksum-verified model files and, for the plugin, a few npm packages on first use.</li>
+          <li><strong>It refuses to guess.</strong> A second model first decides whether a picture is a plain photo, and <mark>only plain photos</mark> go to the picture model. Drawings, screenshots and pictures with added text are not judged by it.</li>
+          <li><strong>Built with Claude Code, under my direction.</strong> AI helped research the approaches, with the main report from Gemini Deep Research; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in <mark>small, reviewable steps</mark> and explained the reasoning for each one, and I read every explanation and tested every change by hand. No keys or other secrets are ever shared with AI tools.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
@@ -335,7 +337,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Open source · MIT</p>
         <h2>Music Manager</h2>
-        <p>A desktop music player that puts YouTube, SoundCloud, Audius, Deezer and the music files on your computer in one library. A React interface runs in a Tauri window and talks to a local API that finds the audio, converts it and streams it to the player.</p>
+        <p>A desktop music player that puts <mark>YouTube, SoundCloud, Audius, Deezer</mark> and the music files on your computer in <mark>one library</mark>. A React interface runs in a Tauri window and talks to a <mark>local API</mark> that finds the audio, converts it and streams it to the player.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/music-manager" target="_blank" rel="noopener">Repository</a>
           <a href="projects/music-manager/index.html">Design system</a>
@@ -354,10 +356,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           <p class="pipe-note">Playlists and play history live in a local SQLite file.</p>
         </div>
         <ul class="points">
-          <li><strong>One shape for every service.</strong> Each source sits behind the same interface and returns the same playlist and track records. Adding a service takes one provider file, one database row and one client entry.</li>
-          <li><strong>A strict matching engine.</strong> Services that offer a catalog but no audio are matched to a YouTube upload first. Only official uploads count, the title and artist must match exactly, and the length must agree within 5 seconds.</li>
-          <li><strong>Real account handling.</strong> The one account lives in a Cloudflare Worker with a D1 database on the user's own Cloudflare account, and signing in gets a JWT for that computer's server. Google OAuth, SoundCloud OAuth 2.1 with PKCE, and service credentials stored encrypted.</li>
-          <li><strong>Ships as one app.</strong> The server is built as a Node single executable and bundled with ffmpeg and yt-dlp. Each computer keeps a synced copy of playlists and history, so reads stay local and the app works offline.</li>
+          <li><strong>One shape for every service.</strong> Each source sits behind the <mark>same interface</mark> and returns the same playlist and track records. Adding a service takes one provider file, one database row and one client entry.</li>
+          <li><strong>A strict matching engine.</strong> Services that offer a catalog but no audio are matched to a YouTube upload first. <mark>Only official uploads count</mark>, the title and artist must match exactly, and the length must agree within 5 seconds.</li>
+          <li><strong>Real account handling.</strong> The one account lives in a Cloudflare Worker with a D1 database on the user's own Cloudflare account, and signing in gets a JWT for that computer's server. Google OAuth, SoundCloud OAuth 2.1 with PKCE, and service credentials <mark>stored encrypted</mark>.</li>
+          <li><strong>Ships as one app.</strong> The server is built as a Node single executable and bundled with ffmpeg and yt-dlp. Each computer keeps a synced copy of playlists and history, so reads stay local and the app <mark>works offline</mark>.</li>
         </ul>
         <p class="stack">React · Vite · Tauri (Rust) · Node.js 22 · Express 5 · SQLite · Cloudflare Workers · D1 · yt-dlp · ffmpeg · Jest · Supertest</p>
       </div>
@@ -368,7 +370,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Public repository · TypeScript</p>
         <h2>Job Agents</h2>
-        <p>A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies. A demo mode runs the review page on fictional data, with each Claude answer written in advance.</p>
+        <p>A job search pipeline built from <mark>four AI agents</mark> that share one SQLite database, with a <mark>local web page</mark> that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies. A demo mode runs the review page on fictional data, with each Claude answer written in advance.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/job-search-agent-wf" target="_blank" rel="noopener">Repository</a>
           <a href="projects/job-agents/index.html">Design system</a>
@@ -393,10 +395,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           </ol>
         </div>
         <ul class="points">
-          <li><strong>Tailored, then fact-checked.</strong> Every highlight in the master CV has an id. The Tailor cites those ids, so each reworded claim is traced back to something the CV already says. It never adds a figure.</li>
-          <li><strong>Mail stays on the machine.</strong> The Archiver reads email with a local model through Ollama. Scoring can run locally too, at no cost.</li>
-          <li><strong>Tested against look-alike forms.</strong> The Submitter runs in headless Chrome against local pages modeled on Greenhouse and Lever, including CAPTCHA, sign-in and emailed security codes. It has completed real Greenhouse applications; other systems were tested only against the look-alikes.</li>
-          <li><strong>Runs with or without LangGraph.</strong> The same agents run as LangGraph graphs when its server is up, so every run is visible in LangGraph Studio.</li>
+          <li><strong>Tailored, then fact-checked.</strong> Every highlight in the master CV has an id. The Tailor cites those ids, so each reworded claim is <mark>traced back to something the CV already says</mark>. It never adds a figure.</li>
+          <li><strong>Mail stays on the machine.</strong> The Archiver reads email with a <mark>local model through Ollama</mark>. Scoring can run locally too, at no cost.</li>
+          <li><strong>Tested against look-alike forms.</strong> The Submitter runs in headless Chrome against local pages modeled on Greenhouse and Lever, including CAPTCHA, sign-in and emailed security codes. It has <mark>completed real Greenhouse applications</mark>; other systems were tested only against the look-alikes.</li>
+          <li><strong>Runs with or without LangGraph.</strong> The same agents run as LangGraph graphs when its server is up, so every run is <mark>visible in LangGraph Studio</mark>.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
@@ -416,7 +418,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Public repository · Python</p>
         <h2>LinkedIn post pipeline</h2>
-        <p>Three times a week, GitHub Actions drafts a LinkedIn post from free sources, checks it against those sources, translates it to Hebrew and opens a GitHub issue for approval. There is no server, no database and no paid service.</p>
+        <p><mark>Three times a week</mark>, GitHub Actions drafts a LinkedIn post from <mark>free sources</mark>, checks it against those sources, translates it to Hebrew and opens a GitHub <mark>issue for approval</mark>. There is no server, no database and no paid service.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/linkedin-post-pipeline" target="_blank" rel="noopener">Repository</a>
         </p>
@@ -437,10 +439,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           <p class="pipe-note">Review happens in issue comments: /approve, /schedule, /rewrite, /image, /reject, /block.</p>
         </div>
         <ul class="points">
-          <li><strong>A guardrail before review.</strong> Every number and every outlet named in a draft must appear in its sources. No links, at most three hashtags, and no wording copied from the writing examples.</li>
-          <li><strong>The issues are the record.</strong> What was drafted, which sources were used and what was published all live in GitHub issues. Approval works from the GitHub app on a phone.</li>
-          <li><strong>Built for Hebrew.</strong> Hebrew and English go out as separate posts in their own time slots. Hebrew lines that open with an English word get a right-to-left mark so LinkedIn shows them correctly.</li>
-          <li><strong>Fallbacks throughout.</strong> Groq writes and Gemini takes over when it fails. An AI illustration is only made for safe topics, and a branded card is drawn otherwise.</li>
+          <li><strong>A guardrail before review.</strong> Every number and every outlet named in a draft <mark>must appear in its sources</mark>. No links, at most three hashtags, and no wording copied from the writing examples.</li>
+          <li><strong>The issues are the record.</strong> What was drafted, which sources were used and what was published all live in GitHub issues. <mark>Approval works from the GitHub app</mark> on a phone.</li>
+          <li><strong>Built for Hebrew.</strong> Hebrew and English go out as separate posts in their own time slots. Hebrew lines that open with an English word get a <mark>right-to-left mark</mark> so LinkedIn shows them correctly.</li>
+          <li><strong>Fallbacks throughout.</strong> Groq writes and <mark>Gemini takes over</mark> when it fails. An AI illustration is only made for safe topics, and a branded card is drawn otherwise.</li>
         </ul>
         <p class="stack">Python · GitHub Actions · Groq · Gemini · Cloudflare Workers AI · pytest</p>
       </div>
@@ -451,7 +453,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Public repository · Python</p>
         <h2>readme-autoupdate</h2>
-        <p>A weekly workflow that goes over every repository I own, has Claude Code compare each README with the code, and opens a pull request wherever the README no longer describes the project. A second workflow keeps a public portfolio page in step with the same repositories and proposes its changes as a pull request too.</p>
+        <p>A weekly workflow that goes over <mark>every repository I own</mark>, has Claude Code <mark>compare each README with the code</mark>, and <mark>opens a pull request</mark> wherever the README no longer describes the project. A second workflow keeps a public portfolio page in step with the same repositories and proposes its changes as a pull request too.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/readme-autoupdate" target="_blank" rel="noopener">Repository</a>
         </p>
@@ -476,10 +478,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           </ol>
         </div>
         <ul class="points">
-          <li><strong>Narrow permissions.</strong> Claude can read and search files and edit the one README file. It has no shell, no network tools and no MCP servers, and the step that runs it never holds the repository token.</li>
-          <li><strong>No repeated proposals.</strong> A repository is skipped while its last proposal is still based on the current default branch. Unchanged projects cost nothing.</li>
-          <li><strong>Only what changed is read.</strong> After a code change, Claude reads the diff since the last reviewed commit and the README. A diff over 60,000 characters is replaced by the list of changed files, and a change to only the README or dependency lock files does not start Claude.</li>
-          <li><strong>The page edit is checked.</strong> A script rejects it if it touches the design, adds scripts, images or links to other sites, drops a project, changes an entry whose README did not change, or links to a private repository. When no README changed, Claude is not started.</li>
+          <li><strong>Narrow permissions.</strong> Claude can read and search files and edit the one README file. It has <mark>no shell, no network tools and no MCP servers</mark>, and the step that runs it never holds the repository token.</li>
+          <li><strong>No repeated proposals.</strong> A repository is skipped while its last proposal is still based on the current default branch. <mark>Unchanged projects cost nothing</mark>.</li>
+          <li><strong>Only what changed is read.</strong> After a code change, Claude <mark>reads the diff</mark> since the last reviewed commit and the README. A diff over 60,000 characters is replaced by the list of changed files, and a change to only the README or dependency lock files does not start Claude.</li>
+          <li><strong>The page edit is checked.</strong> <mark>A script rejects it</mark> if it touches the design, adds scripts, images or links to other sites, drops a project, changes an entry whose README did not change, or links to a private repository. When no README changed, Claude is not started.</li>
         </ul>
         <p class="stack">GitHub Actions · Claude Code · Python</p>
       </div>
@@ -490,7 +492,7 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
       <div class="what">
         <p class="label">Open source · MIT</p>
         <h2>Portfolio RAG chatbot</h2>
-        <p>A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers, and it is still under construction.</p>
+        <p>A <mark>retrieval-only chatbot</mark> for my portfolio site. A visitor asks a question about one of the projects, and the page shows the <mark>most relevant passages</mark> from the project documentation, each with the project name, the section and a <mark>link to the source</mark>. It does not generate answers, and it is still under construction.</p>
         <p class="links">
           <a href="https://github.com/ShimiG/portfolio-rag" target="_blank" rel="noopener">Repository</a>
         </p>
@@ -509,9 +511,9 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
           <p class="pipe-note">The index has 395 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.</p>
         </div>
         <ul class="points">
-          <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and source code is never indexed. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
-          <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is pinned to a commit, and the index records how it was built so the browser can refuse a mismatch.</li>
-          <li><strong>Settings chosen with an eval.</strong> 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400, 20% overlap and a "not found" threshold of 0.68.</li>
+          <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and <mark>source code is never indexed</mark>. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
+          <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is <mark>pinned to a commit</mark>, and the index records how it was built so the browser can refuse a mismatch.</li>
+          <li><strong>Settings chosen with an eval.</strong> <mark>48 questions</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400, 20% overlap and a "not found" threshold of 0.68.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
