@@ -20,7 +20,7 @@ An on-device tool that checks the page in front of you for scam warning signs an
 
 In active development: milestone M6 is built, and a try-out with three to five older users comes next. There is no downloadable release yet; both forms are installed from the repository.
 
-[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html)
+[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html) [Design system](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/index.html)
 
 1. page, message, picture or video
 2. scam warning signs
