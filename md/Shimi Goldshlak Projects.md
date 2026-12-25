@@ -4,7 +4,7 @@ Selected projects, 2026
 
 I build AI agents, automation pipelines and desktop apps. Each one does the repetitive part of a job and hands the decision back to a person.
 
-Israel [github.com/ShimiG](https://github.com/ShimiG)
+Israel [GitHub](https://github.com/ShimiG)
 
 [Is It Real?AI and scam detection](#is-it-real) [Music ManagerDesktop app](#music-manager) [Job AgentsMulti-agent pipeline](#job-agents) [LinkedIn post pipelineContent automation](#linkedin-pipeline) [readme-autoupdateRepo maintenance](#readme-autoupdate) [Portfolio RAG chatbotRetrieval search](#portfolio-rag)
 
