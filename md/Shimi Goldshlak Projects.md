@@ -34,7 +34,7 @@ Outcomes: Made with AI, Likely made with AI, No clear signs, Not checked. It nev
 - **Algorithms decide.** Content Credentials, file metadata, site AI labels, writing statistics, fixed scam rules and two small image models produce the verdict. A language model is used only to explain it.
 - **Analysis stays on the device.** No accounts, no telemetry, no cloud detection APIs and no remote code. It only fetches the page's own pictures and videos again, without cookies, plus two optional downloads: two checksum-verified model files and, for the plugin, a few npm packages on first use.
 - **It refuses to guess.** A second model first decides whether a picture is a plain photo, and only plain photos go to the picture model. Drawings, screenshots and pictures with added text are not judged by it.
-- **Built with Claude Code, under my direction.** AI helped research the approaches, with the main report from Gemini Deep Research; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in small, reviewable steps and explained the reasoning for each one, and I read every explanation and tested every change by hand. No keys or other secrets are ever shared with AI tools.
+- **Built with Claude Code, under my direction.** AI helped research the approaches, with the main report from Gemini Deep Research; I chose the path and approved a phased plan before any code was written. Claude Code wrote it in small, reviewable steps and explained the reasoning for each one, and I read every explanation and tested every change by hand. I never paste keys or other secrets into AI tools.
 
 Measured
 
@@ -171,9 +171,11 @@ Open source · MIT
 
 ## Portfolio RAG chatbot
 
-A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers, and it is still under construction.
+A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers.
 
-[Repository](https://github.com/ShimiG/portfolio-rag)
+Version 1 is live, as the "Ask about my projects" button on the portfolio page.
+
+[Live demo](https://shimig.github.io/portfolio-rag/) [Repository](https://github.com/ShimiG/portfolio-rag)
 
 1. docs fetched from public repos
 2. cleaned, scanned for credentials
@@ -183,23 +185,23 @@ A retrieval-only chatbot for my portfolio site. A visitor asks a question about 
 6. question embedded in the browser
 7. top 3 passages with source link
 
-The index has 395 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.
+The index has a little over 400 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.
 
 - **Only documentation is indexed.** Each project's include list names the files, and source code is never indexed. Every fetched document is scanned for known credential formats, and the build stops if one is found.
 - **One model on both sides.** The same library, transformers.js, embeds documents at build time and questions in the browser. The model is pinned to a commit, and the index records how it was built so the browser can refuse a mismatch.
-- **Settings chosen with an eval.** 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400, 20% overlap and a "not found" threshold of 0.68.
+- **Settings chosen with an eval.** 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.66.
 
 Measured
 
-| Right passage in the top 5 | 85% |
+| Right passage in the top 5 | 88% |
 | --- | --- |
-| Right passage in the top 3 | 75% |
-| Right passage ranked first | 55% |
-| Questions with no right passage in the top 5 | 6 of 40 |
-| Answerable questions wrongly answered "not found" | 0 of 40 |
+| Right passage in the top 3 | 79% |
+| Right passage ranked first | 57% |
+| Questions with no right passage in the top 5 | 5 of 42 |
+| Answerable questions wrongly answered "not found" | 0 of 42 |
 | Unanswerable questions wrongly matched | 0 of 6 |
 
-From the project's README, run on 2026-12-24. The sample is small: one question is 2.5 points, and the threshold rests on 6 unanswerable questions. Two of the misses come from projects that have no FAQ document yet.
+From the project's README, run on 2026-12-25. The sample is small: one question is about 2.4 points, and the threshold rests on 6 unanswerable questions.
 
 JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test
 
