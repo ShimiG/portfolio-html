@@ -97,8 +97,13 @@ h1 {
   margin-left: -0.04em;
 }
 .lede { font-size: var(--t-lead); line-height: 1.4; max-width: 36em; text-wrap: pretty; }
-.where { display: flex; flex-direction: column; font-weight: 600; }
-.where span { color: var(--board-muted); }
+.where { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--s1) var(--s2); font-weight: 600; }
+.where > span { grid-column: 1 / -1; color: var(--board-muted); }
+/* Profile buttons: the icon is the whole button, its name stays readable to screen readers. */
+.profile { display: block; width: 3rem; height: 3rem; border-radius: 50%; box-shadow: 0 0 0 0 transparent; transition: box-shadow 0.6s; }
+.profile:hover, .profile:focus-visible { box-shadow: 0 0 0 3px var(--board), 0 0 0 5px var(--board-fg); outline: none; }
+.profile svg { display: block; width: 100%; height: 100%; }
+.profile span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .index { display: flex; flex-direction: column; }
 .index a {
@@ -272,7 +277,7 @@ portfolio-rag-chat {
       <p class="lede">I build AI agents, automation pipelines and desktop apps. Each one does the repetitive part of a job and hands the decision back to a person.</p>
       <p class="where">
         <span>Israel</span>
-        <a href="https://github.com/ShimiG" target="_blank" rel="noopener">github.com/ShimiG</a>
+        <a class="profile" href="https://github.com/ShimiG" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </p>
     </div>
     <nav class="index" aria-label="Projects on this page">
