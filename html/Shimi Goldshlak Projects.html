@@ -265,6 +265,38 @@ portfolio-rag-chat {
   --display: var(--sans);
 }
 </style>
+<script>
+/* A refresh opens the page at the top. The browser would return to the old position, so that is turned
+   off, and Back and Forward use the position saved in the history entry instead. Links to a project
+   still go to it, but its name does not stay in the address: a later refresh or a bookmark would
+   open the page there. */
+(function () {
+  history.scrollRestoration = "manual";
+  var nav = performance.getEntriesByType("navigation")[0];
+  var type = nav ? nav.type : "navigate";
+
+  function save() {
+    history.replaceState({ scrollY: scrollY }, "", location.pathname + location.search);
+  }
+  function restore() {
+    if (history.state && history.state.scrollY !== undefined) scrollTo(0, history.state.scrollY);
+  }
+
+  if (type === "reload") history.replaceState(null, "", location.pathname + location.search);
+  if (type === "back_forward") addEventListener("DOMContentLoaded", restore);
+  addEventListener("load", function () {
+    if (type === "back_forward") restore();
+    save();
+  });
+  /* Links within the page: remember where the reader was before the jump, and where it led. */
+  addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest('a[href^="#"]')) save();
+  });
+  addEventListener("hashchange", save);
+  addEventListener("popstate", restore);
+  addEventListener("pagehide", save);
+})();
+</script>
 
 <div class="wrap">
 
