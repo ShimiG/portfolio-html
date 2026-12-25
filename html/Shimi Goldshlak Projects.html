@@ -252,6 +252,15 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Chat widget from ShimiG/portfolio-rag. It reads these variables through its
+   Shadow DOM, so it follows this page's colours, font and dark mode. */
+portfolio-rag-chat {
+  --stage: var(--bg);
+  --accent: var(--l6);
+  --accent-fg: var(--route-fg);
+  --body: var(--sans);
+  --display: var(--sans);
+}
 </style>
 
 <div class="wrap">
@@ -556,5 +565,10 @@ footer { font-size: var(--t-small); color: var(--muted); display: flex; flex-wra
   </footer>
 
 </div>
+
+<!-- Ask about the projects: retrieval-only search over the project
+     documentation, running in the browser. https://github.com/ShimiG/portfolio-rag -->
+<script type="module" src="https://shimig.github.io/portfolio-rag/src/chat-widget/chat-widget.js"></script>
+<portfolio-rag-chat></portfolio-rag-chat>
 
 </body></html>
