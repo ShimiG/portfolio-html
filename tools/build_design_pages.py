@@ -54,6 +54,10 @@ esc = html.escape
 
 # ---------- Markdown ----------
 
+# Counts visits without cookies; switched on and off in ShimiG/portfolio-rag (config.js, STATS).
+STATS = '<script type="module" src="https://shimig.github.io/portfolio-rag/src/stats/page-stats.js"></script>'
+
+
 def md_to_html(text, shift=1):
     """Render Markdown; push headings down `shift` levels so they sit under the page's own h2."""
     lines = []
@@ -418,6 +422,7 @@ for (const iframe of document.querySelectorAll('.component-preview iframe')) {{
   if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') grow();
 }}
 </script>
+{STATS}
 </body>
 </html>
 """
@@ -494,6 +499,7 @@ def build_report(slug, conf):
   <div class="prose report">{body}</div>
   <footer><a href="{back}">&larr; All projects</a><span>Copied from {esc(conf["file"])} in the project's repository.</span></footer>
 </div>
+{STATS}
 </body>
 </html>
 """
