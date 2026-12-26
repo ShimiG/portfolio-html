@@ -40,10 +40,10 @@ PAGE = ROOT / "docs" / "index.html"
 HTML_COPY = ROOT / "html" / "Shimi Goldshlak Projects.html"
 MD_COPY = ROOT / "md" / "Shimi Goldshlak Projects.md"
 
-# Where docs/ is served on the live site. GitHub Pages publishes the repository
-# root, so docs/index.html is at <SITE>docs/ (the root index.html redirects there).
+# Where the site is published. GitHub Pages serves the contents of docs/ as the
+# top of the site, so "docs/" is not part of the address.
 # The copies point each of the page's relative links at the live subpage.
-SITE = "https://shimig.github.io/portfolio-html/docs/"
+SITE = "https://shimig.github.io/portfolio-html/"
 NEW_TAB = ' target="_blank" rel="noopener"'
 
 
