@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Shimi Goldshlak Projects</title>
+<script>
+// The site was first linked as /portfolio-html/docs/, but docs/ is not part of
+// the address. Send those links to the same page and section without it.
+const OLD = '/portfolio-html/docs/';
+if ((location.pathname + '/').startsWith(OLD)) {
+  location.replace('/portfolio-html/' + location.pathname.slice(OLD.length) + location.search + location.hash);
+}
+</script>
+<style>
+  body { margin: 0; padding: 4rem 1.5rem; font: 1.125rem/1.6 "Segoe UI", Helvetica, Arial, sans-serif; background: #2D2850; color: #F5F4FB; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a href="/portfolio-html/">Go to Shimi Goldshlak's projects</a></p>
+</body>
+</html>

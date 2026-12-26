@@ -11,12 +11,15 @@ Projects covered:
 - **readme-autoupdate**: weekly workflow that proposes README updates as pull requests
 - **Portfolio RAG chatbot**: retrieval-only search over the project documentation, also used on the page itself
 
+Live at https://shimig.github.io/portfolio-html/. GitHub Pages publishes the contents of `docs/` as the top of the site, so `docs/` is not part of the address.
+
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Site entry point. It redirects to `docs/`. |
 | `docs/index.html` | The portfolio page. It is a single HTML file with inline CSS. It loads fonts from Google Fonts and the "Ask about my projects" search from [portfolio-rag](https://github.com/ShimiG/portfolio-rag). It also loads a script from there that counts visits with GoatCounter, without cookies; the subpages load it too. |
+| `docs/404.html` | Shown for unknown addresses. It sends old links that contain `/docs/` to the right page. |
 | `docs/projects/<project>/` | Design system subpages for the projects with a UI (Is It Real?, Music Manager, Job Agents), linked from each project's card. Each page shows the brand book, colours, type, spacing and every component with a live preview. Generated, so don't edit by hand. |
 | `docs/projects/is-it-real/evaluation.html` | Is It Real?'s evaluation report as a subpage, linked from the project's card. Generated from `reports/is-it-real/EVAL.md`. |
 | `reports/<project>/` | Snapshots of Markdown reports copied from project repositories. `sources.json` records the repository, path and commit of each. |
@@ -24,7 +27,7 @@ Projects covered:
 | `design-systems/<project>/` | Snapshots of each project's design system (README, tokens, component previews, assets). `sources.json` records where each one was downloaded from. |
 | `tools/build_design_pages.py` | Builds `docs/projects/` from `design-systems/` and `reports/`. |
 | `tools/build_copies.py` | Builds the standalone HTML and Markdown copies from `docs/index.html`. |
-| `html/Shimi Goldshlak Projects.html` | Standalone copy of the portfolio page, with links to the subpages pointing at the live site (`https://shimig.github.io/portfolio-html/docs/…`) so they work outside it. Generated, so don't edit by hand. |
+| `html/Shimi Goldshlak Projects.html` | Standalone copy of the portfolio page, with links to the subpages pointing at the live site (`https://shimig.github.io/portfolio-html/…`) so they work outside it. Generated, so don't edit by hand. |
 | `md/Shimi Goldshlak Projects.md` | The same content as Markdown. Generated, so don't edit by hand. |
 | `.portfolio-sources.json` | Written by the portfolio auto-update workflow. It records which README version of each project repository the page was last checked against. |
 

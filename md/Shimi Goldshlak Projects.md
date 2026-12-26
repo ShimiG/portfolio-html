@@ -20,7 +20,7 @@ An on-device tool that checks the page in front of you for scam warning signs an
 
 In active development: milestone M6 is built, and a try-out with three to five older users comes next. There is no downloadable release yet; both forms are installed from the repository.
 
-[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/evaluation.html) [Design system](https://shimig.github.io/portfolio-html/docs/projects/is-it-real/index.html)
+[Repository](https://github.com/ShimiG/is-it-real) [Evaluation report](https://shimig.github.io/portfolio-html/projects/is-it-real/evaluation.html) [Design system](https://shimig.github.io/portfolio-html/projects/is-it-real/index.html)
 
 1. page, message, picture or video
 2. scam warning signs
@@ -56,7 +56,7 @@ Open source · MIT
 
 A desktop music player that puts YouTube, SoundCloud, Audius, Deezer and the music files on your computer in one library. A React interface runs in a Tauri window and talks to a local API that finds the audio, converts it and streams it to the player.
 
-[Repository](https://github.com/ShimiG/music-manager) [Design system](https://shimig.github.io/portfolio-html/docs/projects/music-manager/index.html)
+[Repository](https://github.com/ShimiG/music-manager) [Design system](https://shimig.github.io/portfolio-html/projects/music-manager/index.html)
 
 1. React UI in Tauri
 2. Express API
@@ -80,7 +80,7 @@ Public repository · TypeScript
 
 A job search pipeline built from four AI agents that share one SQLite database, with a local web page that coordinates each run. Scout finds and scores postings, Tailor writes the CV and cover letter, Submitter fills in the forms, and Archiver files the replies. A demo mode runs the review page on fictional data, with each Claude answer written in advance.
 
-[Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://shimig.github.io/portfolio-html/docs/projects/job-agents/index.html)
+[Repository](https://github.com/ShimiG/job-search-agent-wf) [Design system](https://shimig.github.io/portfolio-html/projects/job-agents/index.html)
 
 1. job boards and alert emails
 2. Scout
