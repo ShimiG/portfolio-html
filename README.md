@@ -16,7 +16,7 @@ Projects covered:
 | Path | What it is |
 | --- | --- |
 | `index.html` | Site entry point. It redirects to `docs/`. |
-| `docs/index.html` | The portfolio page. It is a single HTML file with inline CSS. It loads fonts from Google Fonts and the "Ask about my projects" search from [portfolio-rag](https://github.com/ShimiG/portfolio-rag). |
+| `docs/index.html` | The portfolio page. It is a single HTML file with inline CSS. It loads fonts from Google Fonts and the "Ask about my projects" search from [portfolio-rag](https://github.com/ShimiG/portfolio-rag). It also loads a script from there that counts visits with GoatCounter, without cookies; the subpages load it too. |
 | `docs/projects/<project>/` | Design system subpages for the projects with a UI (Is It Real?, Music Manager, Job Agents), linked from each project's card. Each page shows the brand book, colours, type, spacing and every component with a live preview. Generated, so don't edit by hand. |
 | `docs/projects/is-it-real/evaluation.html` | Is It Real?'s evaluation report as a subpage, linked from the project's card. Generated from `reports/is-it-real/EVAL.md`. |
 | `reports/<project>/` | Snapshots of Markdown reports copied from project repositories. `sources.json` records the repository, path and commit of each. |
