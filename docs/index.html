@@ -537,8 +537,8 @@ portfolio-rag-chat {
       <div class="what">
         <p class="label">Open source · MIT</p>
         <h2>Portfolio RAG chatbot</h2>
-        <p>A <mark>retrieval-only chatbot</mark> for my portfolio site. A visitor asks a question about one of the projects, and the page shows the <mark>most relevant passages</mark> from the project documentation, each with the project name, the section and a <mark>link to the source</mark>. It does not generate answers.</p>
-        <p>Version 1 is live, as the "Ask about my projects" button on the portfolio page.</p>
+        <p>A <mark>retrieval-only chatbot</mark> for my portfolio site. A visitor asks a question about me or one of the projects, and the page shows the <mark>most relevant passages</mark> from my profile and the project documentation, each with the project name, the section and a <mark>link to the source</mark>. It does not generate answers.</p>
+        <p>Version 1 is live, as the "Ask about my projects" button on the portfolio page. An answer service for version 2, which would add generated answers, is in progress; the chat does not call it yet.</p>
         <p class="links">
           <a href="https://shimig.github.io/portfolio-rag/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/ShimiG/portfolio-rag" target="_blank" rel="noopener">Repository</a>
@@ -560,20 +560,20 @@ portfolio-rag-chat {
         <ul class="points">
           <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and <mark>source code is never indexed</mark>. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
           <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is <mark>pinned to a commit</mark>, and the index records how it was built so the browser can refuse a mismatch.</li>
-          <li><strong>Settings chosen with an eval.</strong> <mark>48 questions</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.66.</li>
+          <li><strong>Settings chosen with an eval.</strong> <mark>40 answerable questions and 6 that nothing answers</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.67.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
           <tbody>
-            <tr><th scope="row">Right passage in the top 5</th><td>88%</td></tr>
-            <tr><th scope="row">Right passage in the top 3</th><td>79%</td></tr>
-            <tr class="miss"><th scope="row">Right passage ranked first</th><td>57%</td></tr>
-            <tr class="miss"><th scope="row">Questions with no right passage in the top 5</th><td>5 of 42</td></tr>
-            <tr><th scope="row">Answerable questions wrongly answered "not found"</th><td>0 of 42</td></tr>
+            <tr><th scope="row">Right passage in the top 5</th><td>89%</td></tr>
+            <tr><th scope="row">Right passage in the top 3</th><td>81%</td></tr>
+            <tr class="miss"><th scope="row">Right passage ranked first</th><td>60%</td></tr>
+            <tr class="miss"><th scope="row">Questions with no right passage in the top 5</th><td>6 of 57</td></tr>
+            <tr><th scope="row">Answerable questions wrongly answered "not found"</th><td>0 of 57</td></tr>
             <tr><th scope="row">Unanswerable questions wrongly matched</th><td>0 of 6</td></tr>
           </tbody>
         </table>
-        <p class="table-note">From the project's README, run on 2026-12-25. The sample is small: one question is about 2.4 points, and the threshold rests on 6 unanswerable questions.</p>
+        <p class="table-note">From the project's README, latest snapshot of 2026-12-25, with 57 answerable questions. The sample is small, and the threshold rests on 6 unanswerable questions.</p>
         <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test</p>
       </div>
     </article>
