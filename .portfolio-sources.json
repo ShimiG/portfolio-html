@@ -1,13 +1,12 @@
 {
   "about": "Written by the portfolio auto-update workflow. It records which README version of each repository the page was last checked against.",
   "projects": {
-    "ShimiG/is-it-real": "07255a19b7988e42f568",
-    "ShimiG/job-search-agent-wf": "06c0ee1d8d6b769c6f1a",
-    "ShimiG/linkedin-auto-post": "05804032a47da5ac0f03",
-    "ShimiG/linkedin-post-pipeline": "3a875b3f4c65fb4a0284",
-    "ShimiG/music-manager": "55e932ce17f526086fe3",
+    "ShimiG/is-it-real": "4ff383eb17e4225eca1c",
+    "ShimiG/job-search-agent-wf": "9a39c90e69f5d3a2dc7f",
+    "ShimiG/linkedin-post-pipeline": "2945427f8811d80c8f5d",
+    "ShimiG/music-manager": "d3a6527b175dc1903ebb",
     "ShimiG/music-manager-org": "0d6d38f7eb357bf1f7dd",
-    "ShimiG/portfolio-rag": "7cd4ad4cac9b39d7e93b",
-    "ShimiG/readme-autoupdate": "417c95f065bf87b22134"
+    "ShimiG/portfolio-rag": "e39df7a319fe8e6394e8",
+    "ShimiG/readme-autoupdate": "ba21df8bd3cc0877eacf"
   }
 }
