@@ -317,7 +317,7 @@ portfolio-rag-chat {
       <a href="#job-agents"><span class="index-name">Job Agents</span><span class="index-kind">Multi-agent pipeline</span></a>
       <a href="#linkedin-pipeline"><span class="index-name">LinkedIn post pipeline</span><span class="index-kind">Content automation</span></a>
       <a href="#readme-autoupdate"><span class="index-name">readme-autoupdate</span><span class="index-kind">Repo maintenance</span></a>
-      <a href="#portfolio-rag"><span class="index-name">Portfolio RAG chatbot</span><span class="index-kind">Retrieval search</span></a>
+      <a href="#portfolio-rag"><span class="index-name">Portfolio RAG chatbot</span><span class="index-kind">AI answers with sources</span></a>
     </nav>
   </header>
 
@@ -537,8 +537,8 @@ portfolio-rag-chat {
       <div class="what">
         <p class="label">Open source · MIT</p>
         <h2>Portfolio RAG chatbot</h2>
-        <p>A <mark>retrieval-only chatbot</mark> for my portfolio site. A visitor asks a question about one of the projects, and the page shows the <mark>most relevant passages</mark> from the project documentation, each with the project name, the section and a <mark>link to the source</mark>. It does not generate answers.</p>
-        <p>Version 1 is live, as the "Ask about my projects" button on the portfolio page.</p>
+        <p>A <mark>chatbot that answers questions</mark> about me and my projects. The browser finds the most relevant passages in my profile and the project documentation, and an AI model writes a <mark>short answer from them, with links to the sources</mark>. When there is no usable AI answer, the chat shows the closest passages instead.</p>
+        <p>It is live as the "Ask about me and my projects" button on the portfolio page.</p>
         <p class="links">
           <a href="https://shimig.github.io/portfolio-rag/" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/ShimiG/portfolio-rag" target="_blank" rel="noopener">Repository</a>
@@ -553,28 +553,31 @@ portfolio-rag-chat {
             <li><span class="stage">embedded with bge-small-en-v1.5</span></li>
             <li><span class="stage">static vectors.json</span></li>
             <li><span class="stage">question embedded in the browser</span></li>
-            <li><span class="stage">top 3 passages with source link</span></li>
+            <li><span class="stage">top 8 passages to an AI model</span></li>
+            <li><span class="stage">short answer, sources checked</span></li>
           </ol>
-          <p class="pipe-note">The index has a little over 400 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.</p>
+          <p class="pipe-note">The index has a little over 400 chunks and is about 1.3 MB. Without an AI answer, the chat shows the top 3 passages.</p>
         </div>
         <ul class="points">
           <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and <mark>source code is never indexed</mark>. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
           <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is <mark>pinned to a commit</mark>, and the index records how it was built so the browser can refuse a mismatch.</li>
-          <li><strong>Settings chosen with an eval.</strong> <mark>48 questions</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.66.</li>
+          <li><strong>Settings chosen with an eval.</strong> <mark>40 answerable questions and 6 that nothing answers</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.67.</li>
+          <li><strong>No answer without a source.</strong> A factual answer that cites <mark>none of the passages it was given is thrown away</mark>, and the model is asked again. The model is Gemma 4 26B on Cloudflare Workers AI, chosen by comparing three free models on the same 83 questions. The free plan sets a daily limit, and after that the chat shows passages.</li>
+          <li><strong>Little is stored.</strong> The search runs on the visitor's device. The question then goes to a small service on Cloudflare, and its text is <mark>kept only if the documents do not cover it, for 30 days</mark>. IP addresses are never stored. GoatCounter counts visits and chat use without cookies, and its event names are fixed, so a question cannot reach the statistics.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
           <tbody>
-            <tr><th scope="row">Right passage in the top 5</th><td>88%</td></tr>
-            <tr><th scope="row">Right passage in the top 3</th><td>79%</td></tr>
-            <tr class="miss"><th scope="row">Right passage ranked first</th><td>57%</td></tr>
-            <tr class="miss"><th scope="row">Questions with no right passage in the top 5</th><td>5 of 42</td></tr>
-            <tr><th scope="row">Answerable questions wrongly answered "not found"</th><td>0 of 42</td></tr>
+            <tr><th scope="row">Right passage in the top 5</th><td>89%</td></tr>
+            <tr><th scope="row">Right passage in the top 3</th><td>81%</td></tr>
+            <tr class="miss"><th scope="row">Right passage ranked first</th><td>60%</td></tr>
+            <tr class="miss"><th scope="row">Questions with no right passage in the top 5</th><td>6 of 57</td></tr>
+            <tr><th scope="row">Answerable questions wrongly answered "not found"</th><td>0 of 57</td></tr>
             <tr><th scope="row">Unanswerable questions wrongly matched</th><td>0 of 6</td></tr>
           </tbody>
         </table>
-        <p class="table-note">From the project's README, run on 2026-12-25. The sample is small: one question is about 2.4 points, and the threshold rests on 6 unanswerable questions.</p>
-        <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test</p>
+        <p class="table-note">These numbers measure the search, not the AI answers. From the project's README, latest snapshot of 2026-12-25, with 57 answerable questions. The sample is small, and the threshold rests on 6 unanswerable questions.</p>
+        <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · Cloudflare Workers AI · Gemma 4 26B · GoatCounter · ESLint · node:test</p>
       </div>
     </article>
   </main>
@@ -608,8 +611,8 @@ portfolio-rag-chat {
      ShimiG/portfolio-rag (config.js, STATS). -->
 <script type="module" src="https://shimig.github.io/portfolio-rag/src/stats/page-stats.js"></script>
 
-<!-- Ask about the projects: retrieval-only search over the project
-     documentation, running in the browser. https://github.com/ShimiG/portfolio-rag -->
+<!-- Ask about me and my projects: the search runs in the browser, and an AI
+     model on Cloudflare writes the answer. https://github.com/ShimiG/portfolio-rag -->
 <script type="module" src="https://shimig.github.io/portfolio-rag/src/chat-widget/chat-widget.js"></script>
 <portfolio-rag-chat></portfolio-rag-chat>
 
