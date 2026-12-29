@@ -6,7 +6,7 @@ I build AI agents, automation pipelines and desktop apps. Each one does the repe
 
 Israel [GitHub](https://github.com/ShimiG) [LinkedIn](https://www.linkedin.com/in/shimi-goldshlak/)
 
-[Is It Real?AI and scam detection](#is-it-real) [Music ManagerDesktop app](#music-manager) [Job AgentsMulti-agent pipeline](#job-agents) [LinkedIn post pipelineContent automation](#linkedin-pipeline) [readme-autoupdateRepo maintenance](#readme-autoupdate) [Portfolio RAG chatbotRetrieval search](#portfolio-rag)
+[Is It Real?AI and scam detection](#is-it-real) [Music ManagerDesktop app](#music-manager) [Job AgentsMulti-agent pipeline](#job-agents) [LinkedIn post pipelineContent automation](#linkedin-pipeline) [readme-autoupdateRepo maintenance](#readme-autoupdate) [Portfolio RAG chatbotAI answers with sources](#portfolio-rag)
 
 Projects
 
@@ -171,9 +171,9 @@ Open source · MIT
 
 ## Portfolio RAG chatbot
 
-A retrieval-only chatbot for my portfolio site. A visitor asks a question about one of the projects, and the page shows the most relevant passages from the project documentation, each with the project name, the section and a link to the source. It does not generate answers.
+A chatbot that answers questions about me and my projects. The browser finds the most relevant passages in my profile and the project documentation, and an AI model writes a short answer from them, with links to the sources. When there is no usable AI answer, the chat shows the closest passages instead.
 
-Version 1 is live, as the "Ask about my projects" button on the portfolio page.
+It is live as the "Ask about me and my projects" button on the portfolio page.
 
 [Live demo](https://shimig.github.io/portfolio-rag/) [Repository](https://github.com/ShimiG/portfolio-rag)
 
@@ -183,27 +183,30 @@ Version 1 is live, as the "Ask about my projects" button on the portfolio page.
 4. embedded with bge-small-en-v1.5
 5. static vectors.json
 6. question embedded in the browser
-7. top 3 passages with source link
+7. top 8 passages to an AI model
+8. short answer, sources checked
 
-The index has a little over 400 chunks and is about 1.3 MB. Five passages are retrieved and three are shown.
+The index has a little over 400 chunks and is about 1.3 MB. Without an AI answer, the chat shows the top 3 passages.
 
 - **Only documentation is indexed.** Each project's include list names the files, and source code is never indexed. Every fetched document is scanned for known credential formats, and the build stops if one is found.
 - **One model on both sides.** The same library, transformers.js, embeds documents at build time and questions in the browser. The model is pinned to a commit, and the index records how it was built so the browser can refuse a mismatch.
-- **Settings chosen with an eval.** 48 questions compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.66.
+- **Settings chosen with an eval.** 40 answerable questions and 6 that nothing answers compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.67.
+- **No answer without a source.** A factual answer that cites none of the passages it was given is thrown away, and the model is asked again. The model is Gemma 4 26B on Cloudflare Workers AI, chosen by comparing three free models on the same 83 questions. The free plan sets a daily limit, and after that the chat shows passages.
+- **Little is stored.** The search runs on the visitor's device. The question then goes to a small service on Cloudflare, and its text is kept only if the documents do not cover it, for 30 days. IP addresses are never stored. GoatCounter counts visits and chat use without cookies, and its event names are fixed, so a question cannot reach the statistics.
 
 Measured
 
-| Right passage in the top 5 | 88% |
+| Right passage in the top 5 | 89% |
 | --- | --- |
-| Right passage in the top 3 | 79% |
-| Right passage ranked first | 57% |
-| Questions with no right passage in the top 5 | 5 of 42 |
-| Answerable questions wrongly answered "not found" | 0 of 42 |
+| Right passage in the top 3 | 81% |
+| Right passage ranked first | 60% |
+| Questions with no right passage in the top 5 | 6 of 57 |
+| Answerable questions wrongly answered "not found" | 0 of 57 |
 | Unanswerable questions wrongly matched | 0 of 6 |
 
-From the project's README, run on 2026-12-25. The sample is small: one question is about 2.4 points, and the threshold rests on 6 unanswerable questions.
+These numbers measure the search, not the AI answers. From the project's README, latest snapshot of 2026-12-25, with 57 answerable questions. The sample is small, and the threshold rests on 6 unanswerable questions.
 
-JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test
+JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · Cloudflare Workers AI · Gemma 4 26B · GoatCounter · ESLint · node:test
 
 ## What the projects have in common
 

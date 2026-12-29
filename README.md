@@ -9,7 +9,7 @@ Projects covered:
 - **Job Agents**: multi-agent job search pipeline
 - **LinkedIn post pipeline**: GitHub Actions workflow that drafts posts and sends them for approval
 - **readme-autoupdate**: weekly workflow that proposes README updates as pull requests
-- **Portfolio RAG chatbot**: retrieval-only search over my profile and the project documentation, also used on the page itself
+- **Portfolio RAG chatbot**: chatbot that answers questions from my profile and the project documentation, with sources, also used on the page itself
 
 Live at https://shimig.github.io/portfolio-html/. GitHub Pages publishes the contents of `docs/` as the top of the site, so `docs/` is not part of the address.
 
@@ -18,7 +18,7 @@ Live at https://shimig.github.io/portfolio-html/. GitHub Pages publishes the con
 | Path | What it is |
 | --- | --- |
 | `index.html` | Site entry point. It redirects to `docs/`. |
-| `docs/index.html` | The portfolio page. It is a single HTML file with inline CSS. It loads fonts from Google Fonts and the "Ask about my projects" search from [portfolio-rag](https://github.com/ShimiG/portfolio-rag). It also loads a script from there that counts visits with GoatCounter, without cookies; the subpages load it too. |
+| `docs/index.html` | The portfolio page. It is a single HTML file with inline CSS. It loads fonts from Google Fonts and the "Ask about me and my projects" chat from [portfolio-rag](https://github.com/ShimiG/portfolio-rag). It also loads a script from there that counts visits with GoatCounter, without cookies; the subpages load it too. |
 | `docs/404.html` | Shown for unknown addresses. It sends old links that contain `/docs/` to the right page. |
 | `docs/projects/<project>/` | Design system subpages for the projects with a UI (Is It Real?, Music Manager, Job Agents), linked from each project's card. Each page shows the brand book, colours, type, spacing and every component with a live preview. Generated, so don't edit by hand. |
 | `docs/projects/is-it-real/evaluation.html` | Is It Real?'s evaluation report as a subpage, linked from the project's card. Generated from `reports/is-it-real/EVAL.md`. |
