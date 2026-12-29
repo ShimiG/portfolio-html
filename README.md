@@ -9,7 +9,7 @@ Projects covered:
 - **Job Agents**: multi-agent job search pipeline
 - **LinkedIn post pipeline**: GitHub Actions workflow that drafts posts and sends them for approval
 - **readme-autoupdate**: weekly workflow that proposes README updates as pull requests
-- **Portfolio RAG chatbot**: retrieval-only search over the project documentation, also used on the page itself
+- **Portfolio RAG chatbot**: retrieval-only search over my profile and the project documentation, also used on the page itself
 
 Live at https://shimig.github.io/portfolio-html/. GitHub Pages publishes the contents of `docs/` as the top of the site, so `docs/` is not part of the address.
 
