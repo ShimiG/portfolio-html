@@ -561,6 +561,7 @@ portfolio-rag-chat {
           <li><strong>Only documentation is indexed.</strong> Each project's include list names the files, and <mark>source code is never indexed</mark>. Every fetched document is scanned for known credential formats, and the build stops if one is found.</li>
           <li><strong>One model on both sides.</strong> The same library, transformers.js, embeds documents at build time and questions in the browser. The model is <mark>pinned to a commit</mark>, and the index records how it was built so the browser can refuse a mismatch.</li>
           <li><strong>Settings chosen with an eval.</strong> <mark>40 answerable questions and 6 that nothing answers</mark> compared bge-small-en-v1.5 and all-MiniLM-L6-v2 at several chunk sizes. I kept bge-small, a chunk size of 400 and 20% overlap. The "not found" threshold is recalibrated as documents are added and is now 0.67.</li>
+          <li><strong>Questions stay in the browser.</strong> They are embedded and searched <mark>on the visitor's device</mark> and are never sent, logged or stored. GoatCounter counts visits and chat use without cookies, and its event names are fixed, so a question cannot reach the statistics.</li>
         </ul>
         <table class="measured">
           <caption class="label">Measured</caption>
@@ -574,7 +575,7 @@ portfolio-rag-chat {
           </tbody>
         </table>
         <p class="table-note">From the project's README, latest snapshot of 2026-12-25, with 57 answerable questions. The sample is small, and the threshold rests on 6 unanswerable questions.</p>
-        <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · ESLint · node:test</p>
+        <p class="stack">JavaScript · Node.js 22 · transformers.js · bge-small-en-v1.5 · GitHub Actions · GitHub Pages · Cloudflare Workers (answer service, in progress) · GoatCounter · ESLint · node:test</p>
       </div>
     </article>
   </main>
